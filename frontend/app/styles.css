@@ -137,14 +137,15 @@ html.splash-skip #app-splash { display: none; }
   align-items: center;
   gap: 0;
 }
-.app-splash-brand { margin-top: -70px; }
+.app-splash-brand { margin-top: 20px; }
 .app-splash-spinner { margin-top: 18px; }
 .app-splash-logo {
-  width: 220px !important;
-  height: 220px !important;
-  min-width: 220px;
-  min-height: 220px;
+  width: 96px !important;
+  height: 96px !important;
+  min-width: 96px;
+  min-height: 96px;
   max-width: none;
+  border-radius: 16px;
   object-fit: contain;
   display: block;
 }
