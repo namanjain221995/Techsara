@@ -250,7 +250,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="surface-paper-deep section" aria-labelledby="leadership-title">
+      <section className={`surface-ink section ${styles.leadership}`} aria-labelledby="leadership-title">
         <div className="container">
           <SectionHeading
             id="leadership-title"
@@ -259,25 +259,42 @@ export default function AboutPage() {
             lead="Techsara was founded by Sahil Patel and Rajvi Patel, who bring complementary views of technology, talent and growth."
           />
           <div className={styles.founders}>
-            {FOUNDERS.map((founder) => (
-              <article key={founder.slug} className={`${styles.founder} reveal`}>
-                <Image
-                  src={founder.photo}
-                  alt={`${founder.name}, ${founder.role} of Techsara`}
-                  width={512}
-                  height={512}
-                  sizes="(min-width: 64rem) 220px, 160px"
-                  className={styles.portrait}
-                />
-                <div className={styles.founderCopy}>
-                  <h3 className="h3">{founder.name}</h3>
-                  <p className={`label ${styles.role}`}>{founder.role}</p>
-                  {founder.bio.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </article>
-            ))}
+            {FOUNDERS.map((founder, index) => {
+              // The last paragraph of each biography is the idea the person stands for.
+              // It is set apart as a statement, in the page's own words: not as a quotation.
+              const body = founder.bio.slice(0, -1);
+              const belief = founder.bio[founder.bio.length - 1];
+              return (
+                <article
+                  key={founder.slug}
+                  className={`${styles.founder} reveal`}
+                  style={{ ["--reveal-order" as string]: index }}
+                >
+                  <header className={styles.founderHead}>
+                    <div className={styles.portraitFrame}>
+                      <Image
+                        src={founder.photo}
+                        alt={`${founder.name}, ${founder.role} of Techsara`}
+                        width={512}
+                        height={512}
+                        sizes="(min-width: 40rem) 176px, 112px"
+                        className={styles.portrait}
+                      />
+                    </div>
+                    <div className={styles.founderName}>
+                      <h3 className={styles.name}>{founder.name}</h3>
+                      <p className={styles.role}>{founder.role}</p>
+                    </div>
+                  </header>
+                  <div className={styles.founderCopy}>
+                    {body.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    <p className={styles.belief}>{belief}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
