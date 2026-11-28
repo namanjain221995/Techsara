@@ -39,6 +39,8 @@ const DEFAULT_ROUTES = [
   "/solutions",
   "/solutions/talent",
   "/solutions/team",
+  "/solutions/project",
+  "/solutions/international",
   "/industries",
   "/book",
   "/contact",
@@ -98,7 +100,16 @@ for (const size of sizes) {
       status = res?.status() ?? 0;
       await page.waitForTimeout(1200);
       await settle(page);
-      await page.screenshot({ path: join(dir, `${slug(route)}.jpg`), fullPage: true, type: "jpeg", quality: 72 });
+      // A full-page capture makes Chromium re-run one-time entrance animations, which
+      // would photograph the hero figures half-drawn. Settling animations first captures
+      // each figure complete. (In a real browser they run once and stay.)
+      await page.screenshot({
+        path: join(dir, `${slug(route)}.jpg`),
+        fullPage: true,
+        type: "jpeg",
+        quality: 72,
+        animations: "disabled",
+      });
     } catch (err) {
       consoleErrors.push(`capture failed: ${String(err).slice(0, 200)}`);
     }
