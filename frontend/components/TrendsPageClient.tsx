@@ -1084,7 +1084,7 @@ function Footer() {
             <ul>
               <li><a href="mailto:hello@techsarasolutions.com?cc=sales@techsarasolutions.com">hello@techsarasolutions.com</a></li>
               <li><a href="tel:3234866123">(323) 486-6123</a></li>
-              <li>Frisco, TX · USA</li>
+              <li>15 Independence Blvd, Warren, NJ 07059, USA</li><li>8668 John Hickman Pkwy, Suite 903, Frisco, TX 75034, USA</li><li>India: Ahmedabad · Noida</li>
               
             </ul>
           </div>
