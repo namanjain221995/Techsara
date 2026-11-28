@@ -79,3 +79,16 @@ frontend/docs/
 *.phase35-backup
 *.phase4-backup
 *.phase6-backup
+
+# Private keys and environment files. Never commit these.
+*.key
+.env.*
+!.env.example
+
+# Test output
+**/test-results/
+**/playwright-report/
+
+# Review screenshots and Lighthouse reports from the redesign: large, kept locally only.
+# Their location is recorded in docs/website-redesign-qa-report.md.
+docs/redesign-screenshots/

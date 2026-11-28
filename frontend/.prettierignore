@@ -1,0 +1,32 @@
+# Build output and dependencies
+.next/
+node_modules/
+test-results/
+playwright-report/
+package-lock.json
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Hand-authored HTML fragments and the booking script: formatting must not touch them
+content/
+public/
+
+# Areas outside the redesign, kept as they were to avoid unrelated formatting churn
+app/api/
+app/auth/
+middleware.ts
+pages/
+lib/application.ts
+lib/auth.ts
+lib/jobs.ts
+lib/s3.ts
+lib/salesforce.ts
+lib/toast.ts
+components/ContactForm.tsx
+components/RouteProgress.tsx
+components/Toast.tsx
+app/(site)/jobsearch/ApplyModal.tsx
+app/(site)/jobsearch/AddressAutocomplete.tsx
+scripts/convert-to-webp.mjs
+scripts/migrate-articles.ts
+scripts/migrate-blogs.ts
