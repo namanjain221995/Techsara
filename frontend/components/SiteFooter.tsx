@@ -13,7 +13,7 @@ export default function SiteFooter() {
           <div className="footer-brand">
             <Link href="/" className="brand" aria-label="Techsara home">
               <span className="brand-mark" aria-hidden="true">
-                <img src="/assets/techsara-mark.webp" alt="Techsara" className="brand-logo" width={48} height={48} />
+                <img src="/assets/techsara-round.webp" alt="Techsara" className="brand-logo" width={48} height={48} />
               </span>
               TECHSARA
             </Link>
