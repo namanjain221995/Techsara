@@ -1,0 +1,151 @@
+.timeline {
+  --dot: 0.75rem;
+  /* How long the line takes to travel from the first step to the last. */
+  --draw: 1.8s;
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The track, and over it the line that is drawn along it. */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  bottom: 2rem;
+  left: calc(var(--dot) / 2 - 0.5px);
+  width: 1px;
+}
+
+.timeline::before {
+  background: var(--line-strong);
+}
+
+.timeline::after {
+  background: var(--marker);
+  transform-origin: top left;
+  transition: transform var(--draw) var(--ease) 0.15s;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  padding-left: 2rem;
+}
+
+.dot {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 1px solid var(--marker);
+  border-radius: 50%;
+  background: var(--marker);
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    transform 0.5s var(--ease-out);
+  /* Each marker fills as the line arrives at it. */
+  transition-delay: calc(0.15s + var(--i) * (var(--draw) / var(--count)));
+}
+
+.index {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--marker);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  color: var(--fg);
+}
+
+.text {
+  max-width: 44ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+/* The list keeps its place; only the line and the markers move. Before it has been
+   seen the line is undrawn and the markers are hollow. That state exists only while the
+   reveal script is running, so without it the finished timeline is what renders. */
+:global(.reveal-ready) .timeline:global(.reveal):not(:global(.is-in)) {
+  opacity: 1;
+  transform: none;
+}
+
+:global(.reveal-ready) .timeline:not(:global(.is-in))::after {
+  transform: scale(0);
+}
+
+:global(.reveal-ready) .timeline:not(:global(.is-in)) .dot {
+  background: transparent;
+  border-color: var(--line-strong);
+  transform: scale(0.6);
+}
+
+:global(.reveal-ready) .timeline:not(:global(.is-in)) .step > :not(.dot) {
+  opacity: 0;
+  transform: translateY(0.625rem);
+}
+
+.timeline:global(.is-in) .step > :not(.dot) {
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  transition-delay: calc(0.2s + var(--i) * (var(--draw) / var(--count)));
+}
+
+@media (min-width: 64rem) {
+  .timeline {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .timeline::before,
+  .timeline::after {
+    top: calc(var(--dot) / 2 - 0.5px);
+    bottom: auto;
+    left: calc(var(--dot) / 2);
+    /* The line stops at the last marker, which sits at the start of the last column. */
+    right: calc((100% - (var(--count) - 1) * var(--col-gap)) / var(--count) - var(--dot) / 2);
+    width: auto;
+    height: 1px;
+  }
+
+  .step {
+    gap: 0.5rem;
+    padding: 2rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.reveal-ready) .timeline:not(:global(.is-in))::after {
+    transform: none;
+  }
+
+  :global(.reveal-ready) .timeline:not(:global(.is-in)) .dot {
+    background: var(--marker);
+    border-color: var(--marker);
+    transform: none;
+  }
+
+  :global(.reveal-ready) .timeline:not(:global(.is-in)) .step > :not(.dot) {
+    opacity: 1;
+    transform: none;
+  }
+}

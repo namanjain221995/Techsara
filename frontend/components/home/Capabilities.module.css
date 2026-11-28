@@ -1,0 +1,126 @@
+.groups {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.group {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.groupHead {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.groupIndex {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--signal-deep);
+}
+
+.groupTitle {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+.groupText {
+  max-width: 30ch;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.rows {
+  display: grid;
+}
+
+.rows > li {
+  border-top: 1px solid var(--rule);
+}
+
+.rows > li:first-child {
+  border-top: 0;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  color: var(--text);
+}
+
+.rowName {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  transition: color var(--t-fast) var(--ease);
+}
+
+/* On phones the index is names only; the summaries return once there is room. */
+.rowSummary {
+  display: none;
+  grid-column: 1;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rowArrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--text-3);
+  transition:
+    transform var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.row:hover .rowName {
+  color: var(--navy);
+}
+
+.row:hover .rowArrow {
+  color: var(--navy);
+  transform: translate(2px, -2px);
+}
+
+.all {
+  margin-top: 2rem;
+}
+
+@media (min-width: 40rem) {
+  .rowSummary {
+    display: block;
+  }
+}
+
+@media (min-width: 48rem) {
+  .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  /* With two columns, the second row item also sits at the top and needs no rule. */
+  .rows > li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .group {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .groupHead {
+    grid-column: 1 / span 3;
+  }
+
+  .rows {
+    grid-column: 4 / span 9;
+  }
+}

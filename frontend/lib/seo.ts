@@ -1,4 +1,4 @@
-﻿// ============================================
+// ============================================
 // TECHSARA - Central SEO configuration
 // One source of truth for site URL, brand, locale and structured-data builders.
 // ============================================
@@ -10,83 +10,68 @@ export const SITE = {
   // en-US locale signals to search engines that the primary audience is the United States.
   locale: "en_US",
   twitter: "@techsara",
-  // ~190 chars - kept inside the 150–220 band SEO audits prefer, and front-loaded with the
-  // primary keywords (AI development, IT staffing, cloud, engineering, solutions).
   description:
-    "Techsara Solutions is a Frisco, Texas based AI development, IT staffing, and cloud consulting company. We build and deploy production AI solutions and staff senior cloud and software engineering teams for US enterprises.",
-  // Static 1200×630 social card (regenerate with scripts/generate-og-image.py).
-  ogImage: "/assets/og-image.png",
-  // Verified NAP (name/address/phone) - the single source of truth for LocalBusiness
-  // structured data and on-page contact details. Reinforces US/Frisco geo-relevance.
-  telephone: "3234866123",
+    "Techsara Solutions is a recruiting and staffing firm with an AI and technology practice, based in Frisco, Texas. We place technology, healthcare and professional talent with US employers, and build, deploy and operate enterprise AI systems.",
+  // Static 1200x630 social card.
+  ogImage: "/brand/og-image.png",
+  // Raster logo for structured data: the source artwork on its navy field.
+  logo: "/brand/techsara-logo-tile.png",
+  // Name, address and phone for structured data. Offices and contact details for the
+  // interface come from lib/content/site.ts; keep the two in step.
+  telephone: "+1-323-486-6123",
   email: "hello@techsarasolutions.com",
   address: {
+    streetAddress: "8668 John Hickman Pkwy, Suite 903",
     addressLocality: "Frisco",
     addressRegion: "TX",
     postalCode: "75034",
     addressCountry: "US",
   },
+  secondaryAddress: {
+    streetAddress: "15 Independence Blvd",
+    addressLocality: "Warren",
+    addressRegion: "NJ",
+    postalCode: "07059",
+    addressCountry: "US",
+  },
   linkedIn: "https://www.linkedin.com/company/techsara-solutions",
-  // Every REAL, owned profile that corroborates the brand entity for Google's Knowledge
-  // Graph and AI search. Only add profiles Techsara actually controls - an unverifiable
-  // sameAs link hurts rather than helps. Extend as new profiles (Crunchbase, Clutch, G2,
-  // GitHub, X, etc.) are confirmed.
+  // Only profiles Techsara controls. An unverifiable sameAs link hurts more than it helps.
   sameAs: ["https://www.linkedin.com/company/techsara-solutions"],
 } as const;
 
 export const HOME_SERVICE_OFFERINGS = [
   {
-    name: "Generative AI and LLM Development",
-    description:
-      "Custom LLM applications, retrieval augmented generation, fine-tuning, AI agents, and enterprise copilots.",
-    path: "/solutions/generative-ai",
-    serviceType: "AI development",
+    name: "Recruiting and Staffing",
+    description: "Contract, contract-to-hire and direct-hire talent for technology, healthcare and professional roles.",
+    path: "/solutions/talent",
+    serviceType: "Staffing and recruiting",
   },
   {
-    name: "IT Staffing and AI Talent",
-    description:
-      "Direct-hire AI, ML, data, cloud, and software engineering talent for enterprise teams.",
-    path: "/services/talent",
-    serviceType: "IT staffing",
-  },
-  {
-    name: "Managed AI Delivery Teams",
-    description:
-      "Dedicated engineering teams for production AI, cloud, data, and software delivery.",
-    path: "/services/team",
+    name: "Dedicated Engineering Teams",
+    description: "Managed engineering teams for AI, data, cloud and software delivery.",
+    path: "/solutions/team",
     serviceType: "Managed delivery team",
   },
   {
-    name: "Cloud, On-Premise, and Edge AI Deployment",
+    name: "Generative AI and LLM Development",
+    description: "Retrieval-grounded LLM applications, evaluation, guardrails and AI agents for enterprise workflows.",
+    path: "/services/generative-ai",
+    serviceType: "AI development",
+  },
+  {
+    name: "Cloud, On-Premise and Edge AI Deployment",
     description:
-      "AWS, Azure, GCP, on-premise, air-gapped, hybrid, and edge AI infrastructure for regulated workloads.",
-    path: "/solutions/cloud-deployment",
+      "AI infrastructure on AWS, Azure and GCP, on customer hardware, in air-gapped networks and at the edge.",
+    path: "/services/cloud-deployment",
     serviceType: "AI infrastructure",
   },
   {
-    name: "MLOps and Production AI Operations",
-    description:
-      "Model deployment, monitoring, evaluation, CI/CD, observability, and cost optimization for AI workloads.",
-    path: "/solutions/mlops",
+    name: "MLOps and Model Evaluation",
+    description: "Model release pipelines, monitoring, evaluation and observability for AI in production.",
+    path: "/services/mlops",
     serviceType: "MLOps",
   },
 ] as const;
-
-/**
- * Clamp a free-text string to a meta-description that lands inside the SEO-preferred
- * 150–220 character band: it never cuts mid-word (trims back to the last whole word and
- * appends an ellipsis) and, when the source is shorter than `min`, falls back to the
- * supplied `fallback` so the description is never too thin. Centralized so every dynamic
- * page (e.g. /solutions/[slug]) gets a well-sized snippet from one place.
- */
-export function clampDescription(text: string, fallback: string, max = 200): string {
-  const clean = (text || "").replace(/\s+/g, " ").trim();
-  const base = clean.length >= 150 ? clean : fallback.replace(/\s+/g, " ").trim();
-  if (base.length <= max) return base;
-  const cut = base.slice(0, max);
-  const lastSpace = cut.lastIndexOf(" ");
-  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max).replace(/[\s,;:.]+$/, "")}…`;
-}
 
 /** Build an absolute URL from a site-relative path (always leading-slash, no trailing slash except root). */
 export function absoluteUrl(path = "/") {
@@ -130,9 +115,7 @@ export function pageOpenGraph(opts: { title: string; description: string; path: 
     url: absoluteUrl(opts.path),
     title: opts.title,
     description: opts.description,
-    images: [
-      { url: SITE.ogImage, width: 1200, height: 630, alt: opts.title },
-    ],
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: opts.title }],
   };
 }
 
@@ -148,7 +131,7 @@ export function organizationJsonLd() {
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE.url,
-    logo: `${SITE.url}/assets/techsara-logo-full.png`,
+    logo: `${SITE.url}${SITE.logo}`,
     description: SITE.description,
     foundingDate: "2021",
     areaServed: [
@@ -156,18 +139,23 @@ export function organizationJsonLd() {
       { "@type": "Country", name: "Canada" },
     ],
     knowsAbout: [
+      "Recruiting",
+      "IT Staffing",
+      "Healthcare Recruitment",
+      "Recruitment Process Outsourcing",
       "Artificial Intelligence",
       "Generative AI",
-      "Large Language Models",
-      "Computer Vision",
       "MLOps",
       "Cloud Deployment",
-      "AI Consulting",
     ],
     address: {
       "@type": "PostalAddress",
       ...SITE.address,
     },
+    location: [SITE.address, SITE.secondaryAddress].map((address) => ({
+      "@type": "Place",
+      address: { "@type": "PostalAddress", ...address },
+    })),
     telephone: SITE.telephone,
     email: SITE.email,
     sameAs: [...SITE.sameAs],
@@ -183,9 +171,9 @@ export function organizationJsonLd() {
 }
 
 /**
- * ProfessionalService (a LocalBusiness subtype) - gives Google an explicit local
- * business entity with NAP, hours and service area. Rendered sitewide so the brand's
- * Frisco, TX presence is unambiguous for local + AI-search results.
+ * ProfessionalService (a LocalBusiness subtype): the headquarters as a local business
+ * entity, with name, address and phone. Price range and opening hours are deliberately
+ * omitted; neither is documented, and a wrong value here is worse than none.
  */
 export function professionalServiceJsonLd() {
   return {
@@ -195,22 +183,14 @@ export function professionalServiceJsonLd() {
     name: SITE.legalName,
     url: SITE.url,
     image: `${SITE.url}${SITE.ogImage}`,
-    logo: `${SITE.url}/assets/techsara-logo-full.png`,
+    logo: `${SITE.url}${SITE.logo}`,
     telephone: SITE.telephone,
     email: SITE.email,
-    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       ...SITE.address,
     },
     areaServed: { "@type": "Country", name: "United States" },
-    openingHours: "Mo-Fr 08:00-18:00",
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "18:00",
-    },
     parentOrganization: { "@id": `${SITE.url}/#organization` },
     sameAs: [...SITE.sameAs],
   };
@@ -231,11 +211,7 @@ export function websiteJsonLd() {
 }
 
 /** Homepage WebPage structured data for the root URL. */
-export function homePageJsonLd(opts: {
-  title: string;
-  description: string;
-  dateModified?: string;
-}) {
+export function homePageJsonLd(opts: { title: string; description: string; dateModified?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -243,7 +219,7 @@ export function homePageJsonLd(opts: {
     url: SITE.url,
     name: opts.title,
     description: opts.description,
-    dateModified: opts.dateModified || "2026-06-12",
+    dateModified: opts.dateModified || "2026-11-29",
     inLanguage: "en-US",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${SITE.url}/#organization` },
@@ -261,10 +237,10 @@ export function homePageJsonLd(opts: {
     },
     keywords: HOME_SERVICE_OFFERINGS.map((offering) => offering.name).join(", "),
     significantLink: HOME_SERVICE_OFFERINGS.map((offering) => absoluteUrl(offering.path)),
-    // Nominate the FAQ answer headline + lead paragraph for voice assistants / AI read-aloud.
+    // The headline and the positioning heading are the two lines that summarize the company.
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["#home-answer-title", ".hero-dark-sub"],
+      cssSelector: ["#hero-title", "#positioning-title"],
     },
   };
 }
@@ -275,7 +251,7 @@ export function homeOfferCatalogJsonLd() {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     "@id": `${SITE.url}/#offer-catalog`,
-    name: "Techsara AI development and IT staffing services",
+    name: "Techsara AI engineering and technology talent services",
     url: SITE.url,
     itemListElement: HOME_SERVICE_OFFERINGS.map((offering) => ({
       "@type": "Offer",
@@ -295,12 +271,7 @@ export function homeOfferCatalogJsonLd() {
 }
 
 /** Service structured data for a service/solution detail page. */
-export function serviceJsonLd(opts: {
-  name: string;
-  description: string;
-  path: string;
-  category?: string;
-}) {
+export function serviceJsonLd(opts: { name: string; description: string; path: string; category?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -353,24 +324,22 @@ export function articleOpenGraph(opts: {
     modifiedTime: opts.modifiedTime || opts.publishedTime,
     authors: opts.authorName ? [opts.authorName] : undefined,
     tags: opts.tags,
-    images: [
-      { url: opts.image || SITE.ogImage, width: 1200, height: 630, alt: opts.title },
-    ],
+    images: [{ url: opts.image || SITE.ogImage, width: 1200, height: 630, alt: opts.title }],
   };
 }
 
 /**
- * BlogPosting structured data for an individual article. Ties the piece to the brand
- * Organization (author worksFor / publisher), declares language and US relevance, and
- * gives Google the headline/date/keywords it needs for article rich results + AI search.
+ * Article structured data for one article or blog post. When the piece has a named author
+ * it is attributed to that person; otherwise the publisher is given as the author, so no
+ * person is invented for content that has none recorded.
  */
-export function blogPostingJsonLd(opts: {
+export function articleJsonLd(opts: {
   title: string;
   description: string;
   path: string;
   publishedDate: string;
   modifiedDate?: string;
-  authorName: string;
+  authorName?: string;
   authorTitle?: string;
   image?: string;
   keywords?: string[];
@@ -378,6 +347,7 @@ export function blogPostingJsonLd(opts: {
   wordCount?: number;
 }) {
   const url = absoluteUrl(opts.path);
+  const organization = { "@id": `${SITE.url}/#organization` };
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -390,28 +360,23 @@ export function blogPostingJsonLd(opts: {
     dateModified: opts.modifiedDate || opts.publishedDate,
     inLanguage: "en-US",
     isAccessibleForFree: true,
-    author: {
-      "@type": "Person",
-      name: opts.authorName,
-      ...(opts.authorTitle ? { jobTitle: opts.authorTitle } : {}),
-      worksFor: { "@id": `${SITE.url}/#organization` },
-    },
-    publisher: { "@id": `${SITE.url}/#organization` },
+    author: opts.authorName
+      ? {
+          "@type": "Person",
+          name: opts.authorName,
+          ...(opts.authorTitle ? { jobTitle: opts.authorTitle } : {}),
+          worksFor: organization,
+        }
+      : organization,
+    publisher: organization,
     ...(opts.section ? { articleSection: opts.section } : {}),
     ...(opts.keywords?.length ? { keywords: opts.keywords.join(", ") } : {}),
     ...(opts.wordCount ? { wordCount: opts.wordCount } : {}),
-    // Read-aloud surface for voice/AI summarizers - headline + the key-takeaways block.
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".blog-post-title", ".blog-takeaways"],
-    },
   };
 }
 
 /** Blog structured data - names the blog entity and lists its posts as an itemized feed. */
-export function blogJsonLd(
-  posts: { title: string; description: string; path: string; datePublished: string }[],
-) {
+export function blogJsonLd(posts: { title: string; description: string; path: string; datePublished: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Blog",
@@ -503,58 +468,6 @@ export function personJsonLd(opts: {
 }
 
 /**
- * Review structured data for ONE testimonial. Emit only for real, permission-cleared reviews
- * with a genuine author and verifiable provenance. Unpopulated until the owner supplies real
- * testimonials - never fabricate reviewer names, companies, or quotes.
- */
-export function reviewJsonLd(opts: {
-  author: string;
-  authorTitle?: string;
-  body: string;
-  rating?: number;
-  datePublished?: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    itemReviewed: { "@id": `${SITE.url}/#organization` },
-    author: {
-      "@type": "Person",
-      name: opts.author,
-      ...(opts.authorTitle ? { jobTitle: opts.authorTitle } : {}),
-    },
-    reviewBody: opts.body,
-    ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
-    ...(opts.rating
-      ? {
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: opts.rating,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
-  };
-}
-
-/**
- * AggregateRating for the Organization, derived from REAL third-party review data only
- * (e.g. a verified Clutch / G2 / Google Business rating). Returns null when no real rating
- * exists so the caller omits it rather than shipping a fabricated score.
- */
-export function aggregateRatingJsonLd(opts: { ratingValue: number; reviewCount: number } | null) {
-  if (!opts || !opts.reviewCount) return null;
-  return {
-    "@type": "AggregateRating",
-    ratingValue: opts.ratingValue,
-    reviewCount: opts.reviewCount,
-    bestRating: 5,
-    worstRating: 1,
-  };
-}
-
-/**
  * AboutPage structured data - declares /about as the canonical "about" WebPage for the brand
  * entity so search/AI engines can resolve the company's identity, history, and people.
  */
@@ -576,5 +489,59 @@ export function aboutPageJsonLd(opts: { title: string; description: string }) {
       width: 1200,
       height: 630,
     },
+  };
+}
+
+const EMPLOYMENT_TYPES: [RegExp, string][] = [
+  [/full[\s-]?time/i, "FULL_TIME"],
+  [/part[\s-]?time/i, "PART_TIME"],
+  [/intern/i, "INTERN"],
+  [/temp/i, "TEMPORARY"],
+  [/contract|c2h|c2c|w-?2/i, "CONTRACTOR"],
+];
+
+/**
+ * JobPosting structured data for one live role. Emitted only for roles that are open,
+ * dated and described (the caller checks), so nothing stale is advertised to search.
+ * Location is passed through as published in Salesforce; no country is assumed.
+ */
+export function jobPostingJsonLd(opts: {
+  title: string;
+  descriptionHtml: string;
+  datePosted: string;
+  validThrough?: string;
+  employmentType: string;
+  location: string;
+  workMode: string;
+  identifier: string;
+  url: string;
+}) {
+  const employmentType = EMPLOYMENT_TYPES.find(([pattern]) => pattern.test(opts.employmentType))?.[1] ?? "OTHER";
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: opts.title,
+    description: opts.descriptionHtml,
+    datePosted: opts.datePosted,
+    ...(opts.validThrough ? { validThrough: opts.validThrough } : {}),
+    employmentType,
+    identifier: { "@type": "PropertyValue", name: SITE.legalName, value: opts.identifier },
+    hiringOrganization: {
+      "@type": "Organization",
+      name: SITE.legalName,
+      sameAs: SITE.url,
+      logo: `${SITE.url}${SITE.logo}`,
+    },
+    ...(opts.location
+      ? {
+          jobLocation: {
+            "@type": "Place",
+            address: { "@type": "PostalAddress", addressLocality: opts.location },
+          },
+        }
+      : {}),
+    ...(/remote/i.test(opts.workMode) ? { jobLocationType: "TELECOMMUTE" } : {}),
+    directApply: true,
+    url: opts.url,
   };
 }

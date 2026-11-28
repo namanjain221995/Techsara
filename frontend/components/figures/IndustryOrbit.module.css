@@ -1,0 +1,189 @@
+/* The stage: a square with perspective, so the far side of the ring looks smaller. */
+.scene {
+  --tilt: 64deg;
+  --turn: 56s;
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  aspect-ratio: 1 / 0.86;
+  perspective: 62rem;
+  container-type: inline-size;
+}
+
+/* The ring's plane, laid back into the page. Everything on it keeps its depth. */
+.plane {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--tilt));
+  transform-style: preserve-3d;
+}
+
+.track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84cqw;
+  height: 84cqw;
+  margin: -42cqw 0 0 -42cqw;
+  border: 1px solid var(--rule-ink-strong);
+  border-radius: 50%;
+}
+
+.trackInner {
+  width: 48cqw;
+  height: 48cqw;
+  margin: -24cqw 0 0 -24cqw;
+  border-style: dashed;
+  border-color: var(--rule-ink);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: orbit var(--turn) linear infinite;
+}
+
+/* Each sector is carried out to the ring at its own angle. */
+.item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotateZ(var(--a)) translateX(42cqw);
+  transform-style: preserve-3d;
+}
+
+/* The badge undoes the ring's rotation and the plane's tilt, so it always faces out of
+   the page. Its opacity follows its place on the ring: brightest at the front. */
+.badge {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  width: 7rem;
+  margin: -1.5rem 0 0 -3.5rem;
+  transform: rotateZ(calc(-1 * var(--a))) rotateX(calc(-1 * var(--tilt)));
+  animation:
+    face var(--turn) linear infinite,
+    depth var(--turn) linear infinite;
+  animation-delay: 0s, calc(var(--i) * var(--turn) / -8);
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(169, 176, 255, 0.5);
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: var(--on-ink);
+}
+
+/* The icon colour is set for light surfaces by default; here it sits on ink. */
+.disc svg {
+  color: var(--periwinkle, #a9b0ff);
+}
+
+.name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-ink-2);
+}
+
+/* The hub the ring turns around. It sits outside the tilted plane, facing the viewer. */
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 26cqw;
+  height: 26cqw;
+  margin: -13cqw 0 0 -13cqw;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(39, 42, 97, 0.95), rgba(10, 11, 31, 0.98));
+  box-shadow: 0 0 0 0.5rem rgba(226, 160, 63, 0.06);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.core span {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 9cqw, 2.5rem);
+  line-height: 1;
+  color: var(--on-ink);
+}
+
+.core small {
+  margin-top: 0.25rem;
+  font-size: clamp(0.5625rem, 2.6cqw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes face {
+  from {
+    transform: rotateZ(calc(-1 * var(--a))) rotateX(calc(-1 * var(--tilt)));
+  }
+
+  to {
+    transform: rotateZ(calc(-1 * var(--a) - 360deg)) rotateX(calc(-1 * var(--tilt)));
+  }
+}
+
+/* One lap, starting at the right-hand side of the ring: the front is a quarter of the
+   way round, the back three quarters. */
+@keyframes depth {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0.5rem rgba(226, 160, 63, 0.06);
+  }
+
+  50% {
+    box-shadow: 0 0 0 1.125rem rgba(226, 160, 63, 0.02);
+  }
+}
+
+/* On a narrow screen the names would collide, so only the badges go round. */
+@container (max-width: 22rem) {
+  .name {
+    display: none;
+  }
+
+  .disc {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

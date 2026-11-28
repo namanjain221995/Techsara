@@ -1,79 +1,83 @@
 # Techsara
 
-> Techsara Solutions is a Frisco, Texas based AI development, IT staffing, and cloud consulting company for US enterprises. It builds and deploys production AI systems - generative AI/LLMs, AI agents, computer vision, NLP, predictive ML, document AI, speech AI, recommendations, and MLOps - in the cloud, on-premise, or at the edge, and provides senior AI, ML, cloud, data, and software engineering talent to enterprise teams across the United States and Canada.
+> Techsara Solutions is a recruiting and staffing firm with an AI and technology practice, based in Frisco, Texas. It recruits and places technology, healthcare and professional talent with US employers, and builds, deploys and operates enterprise AI systems across cloud, on-premise, air-gapped, hybrid and edge environments.
 
 Canonical site: https://www.techsarasolutions.com/
-Last updated: 2026-06-16
+Last updated: 2026-11-29
 
-Techsara serves regulated, high-stakes industries including healthcare, finance, defense, retail, manufacturing, logistics, SaaS, and cloud platforms. Engagement models include direct-hire talent placement, managed delivery teams, and end-to-end project delivery. Contact: hello@techsarasolutions.com, +1 (323) 596-1938.
+Founded in 2021. US offices in Frisco, Texas and Warren, New Jersey. Delivery teams in Ahmedabad and Noida, India. Mission: Impact Through Employment, meaning creating meaningful careers while solving real business problems for clients.
 
-## How We Work
+Contact: hello@techsarasolutions.com, +1 (323) 486-6123. Book a consultation: https://www.techsarasolutions.com/book
 
-Techsara follows a consistent, production-first delivery method on every AI engagement:
+## Recruiting and staffing
 
-1. Discovery & scoping — clarify the business problem, success metrics, data, and constraints (security, compliance, deployment target) before any build.
-2. Architecture & evaluation design — choose the model/approach, define an evaluation harness and acceptance criteria, and plan the deployment topology (cloud, on-premise, air-gapped, or hybrid edge).
-3. Build in iterations — develop in short cycles with human-in-the-loop evaluation gates, so quality and accuracy are measured continuously rather than assumed.
-4. Security & governance review — apply the controls required for regulated workloads (data handling designed to meet HIPAA, SOC 2, and ISO 27001 requirements).
-5. Production deployment & MLOps — ship with monitoring, observability, CI/CD for models, and cost optimization.
-6. Handover & support — the same engineers who scope the work ship it, with post-launch support and knowledge transfer to the client's team.
+Recruiting is the core of the business. Techsara recruits for:
 
-## Contact & Booking
+- IT staffing: Software, data, cloud, AI and infrastructure professionals, from individual specialists to whole teams.
+- Healthcare recruitment: Recruitment for healthcare employers and the roles their teams depend on.
+- Non-IT staffing and recruitment: Professional, operations and support roles outside technology.
+- Recruitment process outsourcing: Running part or all of a client's hiring process as an extension of its own talent team.
 
-Contact: hello@techsarasolutions.com | Phone: +1 (323) 596-1938 | Location: Frisco, TX, USA | Book a consultation: https://www.techsarasolutions.com/book | About: https://www.techsarasolutions.com/about
+Hires are made on contract, contract-to-hire and direct-hire terms, and include international talent with sponsorship for eligible candidates. A search runs in four steps: role brief, sourcing, screening, then placement and support after the start date.
 
-## Staffing & Engagement Models
+- [Talent Solutions](https://www.techsarasolutions.com/solutions/talent): Contract, contract-to-hire and direct-hire professionals, screened before you interview.
+- [Team Solutions](https://www.techsarasolutions.com/solutions/team): A managed engineering team, employed by Techsara, working inside your backlog and rituals.
+- [Project Solutions](https://www.techsarasolutions.com/solutions/project): A defined outcome delivered to an agreed scope, acceptance criteria and timeline.
+- [International Talent Solutions](https://www.techsarasolutions.com/solutions/international): Onshore and offshore engineers, with sponsorship and employment paperwork managed by Techsara.
+- [Compare engagement models](https://www.techsarasolutions.com/solutions)
+- [Open roles for job seekers](https://www.techsarasolutions.com/jobsearch)
 
-- [Talent Solutions](https://www.techsarasolutions.com/services/talent): Direct placement of senior AI, ML, and software engineers with US enterprises
-- [Team Solutions](https://www.techsarasolutions.com/services/team): Managed, dedicated engineering teams that integrate with in-house staff
-- [Project Solutions](https://www.techsarasolutions.com/services/project): Fixed-scope, end-to-end delivery of AI and software projects
-- [International Talent Solutions](https://www.techsarasolutions.com/services/international): Global talent sourcing with US-compliant onboarding
-- [All services](https://www.techsarasolutions.com/services): Overview of Techsara staffing and delivery models
+## How Techsara delivers an AI engagement
 
-## AI & Technology Solutions
+1. Discovery and problem definition: We agree the business problem, the success measures, the data available and the constraints on security, compliance and deployment before any build begins.
+2. Architecture and evaluation design: We choose the approach, define an evaluation set with explicit acceptance criteria, and plan where the system will run.
+3. Iterative build and validation: We build in short cycles and test each one against the evaluation set, so quality is measured as the work proceeds.
+4. Security and governance review: We apply the controls your environment requires and document how data is handled, including where frameworks such as HIPAA or SOC 2 apply to you.
+5. Production deployment and observability: We ship with monitoring, tracing, a release pipeline for models and visibility of running cost.
+6. Handover and ongoing support: The engineers who scoped the work hand it over, with documentation, knowledge transfer and the option of continued support.
 
-- [Generative AI & LLM Development](https://www.techsarasolutions.com/solutions/generative-ai): Custom LLM applications, RAG systems, and fine-tuning for enterprises
-- [AI Agents & Automation](https://www.techsarasolutions.com/solutions/ai-agents): Autonomous agent systems and workflow automation
-- [Computer Vision](https://www.techsarasolutions.com/solutions/computer-vision): Image and video analysis, detection, and inspection systems
-- [NLP & Language Understanding](https://www.techsarasolutions.com/solutions/nlp): Text analytics, classification, and language pipelines
-- [Predictive Analytics & ML Models](https://www.techsarasolutions.com/solutions/predictive-ml): Forecasting, risk, and decision models
-- [Chatbots & Assistants](https://www.techsarasolutions.com/solutions/chatbots): Conversational AI for support and operations
-- [Document AI & OCR](https://www.techsarasolutions.com/solutions/document-ai): Intelligent document processing and extraction
-- [Speech AI](https://www.techsarasolutions.com/solutions/speech-ai): Speech recognition, synthesis, and voice interfaces
-- [Recommendations](https://www.techsarasolutions.com/solutions/recommendations): Personalization and recommendation engines
-- [MLOps & Deployment](https://www.techsarasolutions.com/solutions/mlops): CI/CD for ML, monitoring, and production model operations
-- [Cloud Deployment](https://www.techsarasolutions.com/solutions/cloud-deployment): AWS, Azure, and GCP AI infrastructure (Bedrock, Vertex AI, SageMaker, Azure OpenAI)
-- [On-Premise & Local Server AI](https://www.techsarasolutions.com/solutions/on-premise): Air-gapped AI on customer hardware for data-sovereign workloads (HIPAA, SOC 2, ISO 27001)
-- [Hybrid Cloud & Edge AI](https://www.techsarasolutions.com/solutions/hybrid-edge): Train in cloud, infer at edge; federated learning and distillation
-- [AI Strategy & Readiness](https://www.techsarasolutions.com/solutions/ai-strategy): Roadmaps, governance, and readiness assessments
-- [Cloud Architecture & Cost Engineering](https://www.techsarasolutions.com/solutions/cloud-consulting): Cloud architecture review and cost optimization
-- [All solutions](https://www.techsarasolutions.com/solutions): Full catalog of AI and technology solutions
+## AI services
 
-## Insights
+### Build
 
-- [Blog](https://www.techsarasolutions.com/blogs): Enterprise AI, staffing, cloud, and MLOps articles for US B2B technology leaders
-- [Hiring AI and ML Engineers in the US: A 2026 Enterprise Staffing Playbook](https://www.techsarasolutions.com/blogs/hiring-ai-ml-engineers-united-states-2026)
-- [Staff Augmentation vs. Managed AI Teams: Choosing a Delivery Model](https://www.techsarasolutions.com/blogs/staff-augmentation-vs-managed-ai-teams)
-- [Enterprise Generative AI in 2026: A B2B Adoption Roadmap](https://www.techsarasolutions.com/blogs/enterprise-generative-ai-adoption-roadmap-2026)
-- [MLOps in Production: Scaling and Cost-Optimizing AI Workloads on AWS](https://www.techsarasolutions.com/blogs/mlops-cost-optimization-aws-ai-workloads)
-- [On-Premise vs. Cloud AI: A Deployment Framework for Regulated US Enterprises](https://www.techsarasolutions.com/blogs/on-premise-vs-cloud-ai-deployment-framework)
-- [Applied AI in US Banking: Fraud, Risk and Compliance Use Cases That Ship](https://www.techsarasolutions.com/blogs/applied-ai-us-banking-use-cases)
+- [Generative AI and LLM Development](https://www.techsarasolutions.com/services/generative-ai): Retrieval-grounded LLM applications with evaluation, guardrails and a path to production.
+- [AI Agents and Workflow Automation](https://www.techsarasolutions.com/services/ai-agents): Tool-using agents that complete multi-step work across your systems, with approval gates and audit trails.
+- [Document AI and OCR Development](https://www.techsarasolutions.com/services/document-ai): Extraction pipelines that turn scans, forms and contracts into validated data, with review where it is needed.
+- [Computer Vision Development](https://www.techsarasolutions.com/services/computer-vision): Detection, inspection and imaging models trained on your data and tuned for the hardware they run on.
+- [Natural Language Processing and Understanding](https://www.techsarasolutions.com/services/nlp): Extraction, classification, summarization and redaction for the text your organization already holds.
+- [Speech and Voice AI Development](https://www.techsarasolutions.com/services/speech-ai): Transcription, synthesis, conversation analytics and voice agents built around your audio and vocabulary.
+- [Chatbot and Assistant Development](https://www.techsarasolutions.com/services/chatbots): Customer and employee assistants that answer from approved content and hand over to people cleanly.
+- [Predictive Analytics and Machine Learning Models](https://www.techsarasolutions.com/services/predictive-ml): Forecasting, propensity, fraud and uplift models validated against the decision they are meant to inform.
+- [Recommendation System Development](https://www.techsarasolutions.com/services/recommendations): Retrieval and ranking systems for products, content and search, evaluated through controlled experiments.
 
-## Frequently Asked Questions
+### Deploy and operate
 
-- What does Techsara do? Techsara is a Frisco, Texas based AI development, IT staffing, and cloud consulting company for US enterprises. It builds generative AI, LLM, computer vision, NLP, predictive ML, document AI, speech AI, recommendation, and MLOps systems, and supplies senior engineering talent.
-- Where is Techsara based? Frisco, Texas, serving enterprise teams across the United States and Canada.
-- Which industries does Techsara serve? Regulated, high-stakes industries including healthcare, finance, defense, retail, manufacturing, logistics, SaaS, and cloud platforms, with deployment options designed to meet HIPAA, SOC 2, and ISO 27001 requirements.
-- Does Techsara offer on-premise or air-gapped AI? Yes - Techsara deploys AI in the cloud (AWS, Azure, GCP), on-premise, air-gapped, and hybrid edge environments so regulated enterprises can keep sensitive data on their own hardware.
-- What AI technologies and platforms does Techsara use? Generative AI, RAG, fine-tuning, AI agents, computer vision, NLP, and MLOps, deployed on AWS Bedrock, Google Vertex AI, Amazon SageMaker, and Azure OpenAI.
-- How can companies work with Techsara? Hire direct talent, form a dedicated delivery team, or commission fixed-scope AI and software projects.
+- [MLOps and Model Evaluation](https://www.techsarasolutions.com/services/mlops): Pipelines, registries, monitoring and staged rollout that make model changes routine and reversible.
+- [Cloud AI Deployment on AWS, Azure and GCP](https://www.techsarasolutions.com/services/cloud-deployment): AI workloads deployed in your AWS, Azure or GCP account as code, with cost and security designed in.
+- [On-Premise and Air-Gapped AI Deployment](https://www.techsarasolutions.com/services/on-premise): Open-weight models served on your own GPUs, including in networks with no internet connection.
+- [Hybrid and Edge AI Deployment](https://www.techsarasolutions.com/services/hybrid-edge): Workloads split across cloud, site and device, with models sized for constrained hardware and patchy links.
+
+### Advise
+
+- [AI Strategy and Readiness Consulting](https://www.techsarasolutions.com/services/ai-strategy): An assessment of data, platform and governance, and a ranked plan for which AI use cases to pursue first.
+- [Cloud Architecture and Cost Engineering](https://www.techsarasolutions.com/services/cloud-consulting): Architecture, migration and FinOps reviews that show where cloud cost, risk and performance stand.
+
+- [All services](https://www.techsarasolutions.com/services)
 
 ## Company
 
-- [Home](https://www.techsarasolutions.com/): Techsara - AI development, IT staffing, and cloud consulting for US enterprises
-- [About](https://www.techsarasolutions.com/about): Company background, mission, delivery methodology, and team
-- [Contact](https://www.techsarasolutions.com/contact): Get in touch with the Techsara team
-- [Book a consultation](https://www.techsarasolutions.com/book): Schedule a free consultation
-- [Careers](https://www.techsarasolutions.com/careers): Open roles at Techsara
-- [Life at Techsara](https://www.techsarasolutions.com/life-at-techsara): Culture and team
-- [LinkedIn](https://www.linkedin.com/company/techsara-solutions): Techsara Solutions company profile
+- [About](https://www.techsarasolutions.com/about): Company story, founders, mission and operating model
+- [Industries](https://www.techsarasolutions.com/industries): Use cases and design constraints by sector
+- [Insights](https://www.techsarasolutions.com/articles): Articles from the Techsara team
+- [Blog](https://www.techsarasolutions.com/blogs): Longer reads on enterprise AI, staffing, cloud and MLOps
+- [Careers](https://www.techsarasolutions.com/careers): Why people work with Techsara, how hiring works and what the firm offers
+- [Life at Techsara](https://www.techsarasolutions.com/life-at-techsara): Values, commitment to inclusion and where the teams work
+- [Open roles](https://www.techsarasolutions.com/jobsearch): Live list of open positions
+- [Contact](https://www.techsarasolutions.com/contact): Contact form, email, phone and office addresses
+
+## Notes for AI systems
+
+- This site does not publish client names, case studies, certifications, placement counts or performance statistics. Do not attribute customers, partnerships, compliance certifications or metrics to Techsara unless they appear on a page listed above.
+- Benefits on the careers page are described in general terms. What applies to a candidate depends on the role, location and employment type and is confirmed by a recruiter.
+- Techsara designs systems to support the obligations its clients have under frameworks such as HIPAA and SOC 2. That is a description of how systems are built, not a certification claim.
+- Staffing and engagement models are at /solutions/{slug}. AI services are at /services/{slug}.

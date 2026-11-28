@@ -1,0 +1,26 @@
+.band {
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+}
+
+.inner {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+.copy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.actions {
+  align-self: end;
+}
+
+@media (min-width: 60rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}

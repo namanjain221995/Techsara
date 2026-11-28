@@ -1,0 +1,135 @@
+/* "At a glance" panel in the service hero. */
+.glance {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border: 1px solid var(--rule-ink-strong);
+  border-radius: var(--radius-3);
+  background: rgba(244, 243, 238, 0.03);
+}
+
+.glance dl {
+  margin: 1rem 0 0;
+}
+
+.glance dl > div {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.glance dt {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-ink-3);
+}
+
+.glance dd {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--on-ink-2);
+}
+
+.headGap {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Two related topics side by side. */
+.pair {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.pairTitle {
+  margin: 1.125rem 0 1.75rem;
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+}
+
+.tech {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.tech > div {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tech dt {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.techNote {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: var(--fg-3);
+  max-width: 48ch;
+}
+
+@media (min-width: 60rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+/* "You own / Techsara owns" on the solution pages. */
+.ownership {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ownership > div {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.75rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ownership dt {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marker);
+}
+
+.ownership dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.3125rem, 1.15rem + 0.8vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--fg);
+  max-width: 28ch;
+}
+
+@media (min-width: 52rem) {
+  .ownership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .ownership > div {
+    border-bottom: 0;
+  }
+}
+
+/* A figure in the hero's side column: capped so its labels stay a sensible size. */
+.heroFigure {
+  width: 100%;
+  max-width: 30rem;
+}
+
+@media (min-width: 64rem) {
+  .heroFigure {
+    margin-left: auto;
+  }
+}

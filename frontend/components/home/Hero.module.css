@@ -1,0 +1,135 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6.5rem);
+}
+
+/* Layout ---------------------------------------------------------------------- */
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: clamp(2.75rem, 6vw, 4rem);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+/* The company line is longer than a typical display heading, so it is set a step down
+   from the full display size and allowed a wider measure. */
+.title {
+  max-width: 15ch;
+  font-size: clamp(2.375rem, 1.5rem + 3.7vw, 4.375rem);
+  line-height: 1.04;
+}
+
+.title em {
+  color: var(--on-ink-2);
+}
+
+.lead {
+  max-width: 54ch;
+}
+
+.assurance {
+  font-size: var(--fs-small);
+  color: var(--on-ink-2);
+}
+
+.assuranceLink {
+  color: var(--on-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-ink-strong);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--t-fast) var(--ease);
+}
+
+.assuranceLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Stacked, the diagram is capped so its labels stay near their designed size. */
+.visual {
+  min-width: 0;
+  max-width: 46rem;
+}
+
+/* Side by side only once the diagram can be wide enough to read; it takes the larger share. */
+@media (min-width: 75rem) {
+  .inner {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .visual {
+    max-width: none;
+  }
+}
+
+/* Entrance -------------------------------------------------------------------- */
+
+/* On load the copy arrives together: the eyebrow and the paragraph begin at once, the
+   headline rises word by word, and the actions follow. The paragraph is the largest text
+   on screen, so it is never held back: a visitor on a slow phone is reading it while the
+   headline is still landing. Each rule only describes where an element starts from, so
+   with animation unavailable or switched off everything is simply in place. */
+.copy > * {
+  animation: hero-rise 0.8s var(--ease-out) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+/* The paragraph is the largest text on the page. It slides into place fully visible and
+   is never transparent: a browser counts an element as painted only once it is visible,
+   so fading it in would delay the page's measured loading time. */
+.copy > .lead {
+  animation-name: hero-settle;
+}
+
+.copy > :nth-child(4) {
+  --d: 0.28s;
+}
+
+.copy > :nth-child(5) {
+  --d: 0.38s;
+}
+
+/* The headline is not faded as a block: its words rise out of their own clipped boxes. */
+.copy > .title {
+  animation: none;
+}
+
+/* The clip extends past the box on every side so italics, ascenders and descenders are
+   never trimmed once a word has landed; a word starts far enough below to be hidden. */
+.word {
+  display: inline-block;
+  clip-path: inset(-0.3em -0.15em -0.24em -0.15em);
+}
+
+.word > span {
+  display: inline-block;
+  animation: word-up 0.95s var(--ease-out) backwards;
+  animation-delay: calc(0.04s + var(--w, 0) * 0.05s);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(135%);
+  }
+}

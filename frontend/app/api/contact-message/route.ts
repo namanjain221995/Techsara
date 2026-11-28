@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { guardSubmission } from "@/lib/spam-guard";
 
 const UPSTREAM_URL =
   "https://757gmsi4bl.execute-api.us-east-1.amazonaws.com/api/contact-message";
@@ -14,11 +15,16 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const guard = guardSubmission(req, "contact", body);
+  if (!guard.ok) {
+    return NextResponse.json({ error: guard.error }, { status: guard.status });
+  }
+
   try {
     const upstream = await fetch(UPSTREAM_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(guard.body),
     });
 
     const text = await upstream.text();

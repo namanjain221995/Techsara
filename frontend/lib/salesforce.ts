@@ -14,7 +14,8 @@
  * — they never even enter the JobRequirement object that reaches the page.
  */
 
-import type { JobRequirement } from "@/lib/jobs";
+import "server-only";
+import type { JobRequirement } from "@/lib/job-types";
 
 const INSTANCE_URL = process.env.SF_INSTANCE_URL;
 const CLIENT_ID = process.env.SF_CLIENT_ID;

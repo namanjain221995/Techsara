@@ -1,8 +1,8 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
 
-// API routes and the internal print view carry no search value.
-const DISALLOW = ["/api/", "/print"];
+// API routes and the admin area carry no search value.
+const DISALLOW = ["/api/", "/auth"];
 
 // AI search & assistant crawlers, named explicitly so the welcome is unambiguous.
 // A bot that matches a named group ignores the "*" group entirely, so each one

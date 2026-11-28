@@ -1,0 +1,40 @@
+.icon {
+  color: var(--navy);
+}
+
+/* Every stroke has a length of 1, so a dash of 1 is the whole stroke. */
+.icon path,
+.icon rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Inside a block that reveals on scroll, the icon is drawn in as the block arrives. */
+:global(.reveal-ready) :global(.reveal):not(:global(.is-in)) .icon path,
+:global(.reveal-ready) :global(.reveal):not(:global(.is-in)) .icon rect {
+  stroke-dashoffset: 1;
+}
+
+:global(.reveal.is-in) .icon path,
+:global(.reveal.is-in) .icon rect {
+  transition: stroke-dashoffset 1.5s var(--ease-out) 0.25s;
+}
+
+:global(.reveal.is-in) .icon :nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+:global(.reveal.is-in) .icon :nth-child(3) {
+  transition-delay: 0.75s;
+}
+
+:global(.reveal.is-in) .icon :nth-child(4) {
+  transition-delay: 1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.reveal-ready) :global(.reveal):not(:global(.is-in)) .icon path,
+  :global(.reveal-ready) :global(.reveal):not(:global(.is-in)) .icon rect {
+    stroke-dashoffset: 0;
+  }
+}

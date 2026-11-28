@@ -1,0 +1,165 @@
+/* Under the hero: the short version of the page, as a strip ---------------------- */
+
+.promise {
+  padding-block: 1.75rem 0.5rem;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.promiseList {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.promiseList li {
+  position: relative;
+  padding: 1rem 0 1rem 1.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.3;
+  color: var(--on-ink);
+  text-wrap: balance;
+}
+
+.promiseList li:last-child {
+  border-bottom: 0;
+}
+
+/* A small amber marker in place of a bullet. */
+.promiseList li::before {
+  content: "";
+  position: absolute;
+  top: 1.75em;
+  left: 0;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--signal);
+}
+
+@media (min-width: 40rem) {
+  .promiseList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .promiseList li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .promise {
+    padding-block: 2rem 1rem;
+  }
+
+  .promiseList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .promiseList li {
+    padding-block: 1.25rem 1.5rem;
+    border-bottom: 0;
+  }
+}
+
+/* Sections --------------------------------------------------------------------- */
+
+.after {
+  margin-top: 2rem;
+}
+
+.mission {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.missionStatement {
+  margin: 1rem 0 0.875rem;
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.missionText {
+  font-size: var(--fs-lead);
+  color: var(--on-ink-2);
+  max-width: 46ch;
+}
+
+/* What we offer */
+
+.caveat {
+  max-width: 40ch;
+  padding-left: 1rem;
+  border-left: 2px solid var(--signal-deep);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.offer {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.offer > div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem 0 1.375rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.offer dt {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.offer dd {
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* Culture */
+
+.culture {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cultureLead {
+  max-width: 54ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.eeo {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 62rem;
+}
+
+.eeo p {
+  max-width: 76ch;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.cta {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+@media (min-width: 48rem) {
+  .offer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+}

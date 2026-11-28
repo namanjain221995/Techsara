@@ -1,0 +1,213 @@
+<!--
+  Booking widget markup. Rendered into /book by app/(site)/book/page.tsx.
+
+  The element ids and class names here are a contract with public/legacy/book.js, which
+  builds the calendar, validates the form and submits the booking. Change them only
+  together with that script.
+-->
+<!-- Steps -->
+<div class="steps">
+  <div class="step active"><span class="num">1</span> Pick a time</div>
+  <div class="bar"></div>
+  <div class="step"><span class="num">2</span> Your details</div>
+  <div class="bar"></div>
+  <div class="step"><span class="num">3</span> Confirmation</div>
+</div>
+
+<div class="book-grid">
+
+  <!-- Sidebar -->
+  <aside class="book-side">
+    <p class="label">Discovery call</p>
+    <h2>30-minute discovery call</h2>
+    <p class="lead">A senior engineer, not a sales rep, to scope your project and answer technical questions.</p>
+
+    <div class="book-side-meta">
+      <div class="row">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        30 minutes
+      </div>
+      <div class="row">
+        <svg class="zoom-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#2D8CFF"/>
+          <path d="M6.5 11.5A1.5 1.5 0 0 1 8 10h9.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5v-9Zm13.5 2.25 4.5-2.5c.333-.186.75.053.75.435v8.63c0 .382-.417.621-.75.435L20 18.25v-4.5Z" fill="#ffffff"/>
+        </svg>
+        Zoom meeting · link emailed
+      </div>
+    </div>
+
+    <ul class="book-side-bullets">
+      <li>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        No obligation, and no marketing follow-up.
+      </li>
+      <li>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        NDA available on request before the call.
+      </li>
+      <li>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        A written follow-up within one business day.
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main panel -->
+  <div class="book-main">
+
+    <!-- STEP 1: calendar + slots -->
+    <div class="book-step is-active" data-step="1">
+      <h3>Choose a date &amp; time</h3>
+      <p class="sub">Showing times in <strong id="slots-tz-inline">your timezone</strong>.</p>
+
+      <div class="cal">
+
+        <div class="cal-month">
+          <div class="cal-nav">
+            <h4 id="cal-label" aria-live="polite">&nbsp;</h4>
+            <div class="cal-arrows">
+              <button type="button" class="cal-arrow" id="cal-prev" aria-label="Previous month">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="cal-arrow" id="cal-next" aria-label="Next month">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cal-dow">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <div class="cal-slots">
+          <div class="cal-slots-head">
+            <span id="slots-head" aria-live="polite">Available times</span>
+            <span class="cal-slots-tz" id="slots-tz"></span>
+          </div>
+          <div class="cal-slots-body" id="slots-body"></div>
+        </div>
+
+      </div>
+
+      <div class="book-actions">
+        <div class="meta">
+          <span>You can reschedule any time from the email confirmation.</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-next-1" disabled>
+          Continue
+          <svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: details form -->
+    <div class="book-step" data-step="2">
+      <h3>Your details</h3>
+      <p class="sub" id="summary-when" aria-live="polite"></p>
+
+      <!-- novalidate: every field is checked in book.js instead, so the
+           messages are inline and consistent rather than a mix of native
+           bubbles and our own. -->
+      <form id="book-form" autocomplete="on" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required autocomplete="given-name"/>
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required autocomplete="family-name"/>
+          </div>
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com"/>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" required autocomplete="organization"/>
+          </div>
+          <div class="field full">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+1 (555) 123-4567"/>
+          </div>
+          <div class="field full">
+            <label for="topic">What would you like to discuss?</label>
+            <select id="topic" name="topic" required data-custom-select>
+              <option value="" disabled selected hidden>Choose a focus area…</option>
+              <option value="IT and Staffing">IT and Staffing</option>
+              <option value="Healthcare and Recruitment">Healthcare and Recruitment</option>
+              <option value="Non-IT Staffing and Recruitment">Non-IT Staffing and Recruitment</option>
+              <option value="Recruitment Process Outsourcing">Recruitment Process Outsourcing</option>
+              <option value="IT Consulting and IT Solutions">IT Consulting and IT Solutions</option>
+              <option value="IT Development Support">IT Development Support</option>
+              <option value="Additional Recruitment Services">Additional Recruitment Services</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field full" id="topic-other-field" hidden>
+            <label for="topicOther">Please tell us briefly</label>
+            <input type="text" id="topicOther" name="topicOther" maxlength="140" placeholder="e.g. Visa sponsorship for three developers"/>
+          </div>
+          <div class="field full">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" maxlength="500" placeholder="A sentence or two about the problem, current stack, or timeline."></textarea>
+          </div>
+        </div>
+
+        <!-- Left empty by people; filled only by automated form fillers. The name and label
+             are deliberately meaningless so a browser's form-fill never completes it. -->
+        <div class="book-trap" aria-hidden="true">
+          <label for="confirm_ref">Leave this field empty</label>
+          <input type="text" id="confirm_ref" name="confirm_ref" tabindex="-1" autocomplete="off"/>
+        </div>
+
+        <p class="book-privacy">Your details are sent to the Techsara team to schedule the call and prepare for it.</p>
+
+        <p id="book-error" class="book-error" role="alert" hidden></p>
+
+        <div class="book-actions">
+          <button type="button" class="btn btn-ghost" id="btn-back-2">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Confirm Booking
+            <svg aria-hidden="true" class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 3: confirmation -->
+    <div class="book-step" data-step="3">
+      <div class="confirm-wrap">
+        <div class="confirm-check">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>You're on the calendar.</h3>
+        <p class="sub">We've emailed a confirmation with the Zoom meeting link and a calendar invite. Looking forward to talking soon.</p>
+
+        <dl class="confirm-card">
+          <dt>Date</dt><dd id="c-when"></dd>
+          <dt>Time</dt><dd id="c-time"></dd>
+          <dt>Name</dt><dd id="c-name"></dd>
+          <dt>Email</dt><dd id="c-email"></dd>
+          <dt>Phone</dt><dd id="c-phone"></dd>
+          <dt>Topic</dt><dd id="c-topic"></dd>
+        </dl>
+
+        <p class="confirm-note">
+          Your call is scheduled. Before we meet, feel free to share any goals, questions, or special requests we should know about. Email us at <a href="mailto:hello@techsarasolutions.com">hello@techsarasolutions.com</a>.
+        </p>
+
+        <div class="confirm-actions">
+          <a href="/" class="btn btn-primary">Back to home</a>
+          <a href="mailto:hello@techsarasolutions.com?cc=sales@techsarasolutions.com" class="btn btn-ghost">Email the team</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

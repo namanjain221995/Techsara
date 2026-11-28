@@ -1,0 +1,284 @@
+.explorer {
+  border-top: 1px solid var(--rule-ink-strong);
+}
+
+/* Tabs ------------------------------------------------------------------------ */
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 1rem 1.25rem 1rem 0;
+  margin-right: 0.5rem;
+  background: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--on-ink-3);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.tab:hover {
+  color: var(--on-ink-2);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--on-ink);
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.25rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.tabIndex {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--on-ink-3);
+}
+
+.tab[aria-selected="true"] .tabIndex {
+  color: var(--signal);
+}
+
+/* Panel ----------------------------------------------------------------------- */
+
+.panel {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.panel:focus-visible {
+  outline-offset: 6px;
+}
+
+.detail {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  align-content: start;
+}
+
+.summary {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  line-height: 1.2;
+  color: var(--on-ink);
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.facts > div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.facts dt {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-ink-3);
+}
+
+.facts dd {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--on-ink-2);
+}
+
+/* Schematic ------------------------------------------------------------------- */
+
+.schematic {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  margin: 0;
+}
+
+.zones {
+  display: grid;
+  gap: 0;
+}
+
+.zoneGroup {
+  display: grid;
+}
+
+.zone {
+  display: grid;
+  gap: 0.75rem;
+  min-height: 6rem;
+  padding: 1rem 1.125rem;
+  border: 1px dashed var(--rule-ink-strong);
+  border-radius: var(--radius-2);
+  color: var(--on-ink-3);
+}
+
+.zone[data-active] {
+  border-style: solid;
+  border-color: rgba(169, 176, 255, 0.55);
+  background: rgba(169, 176, 255, 0.07);
+  color: var(--on-ink);
+}
+
+.zoneLabel {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-self: end;
+}
+
+.chip {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--rule-ink-strong);
+  border-radius: var(--radius-1);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--on-ink);
+}
+
+.chipModel {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.idle {
+  font-size: var(--fs-micro);
+  color: var(--on-ink-3);
+}
+
+/* The connection between two neighbouring zones. Vertical when the zones stack. */
+.gap {
+  justify-self: center;
+  width: 0;
+  height: 1.5rem;
+  border-left: 1px solid transparent;
+}
+
+.gap[data-state="live"] {
+  border-left: 1px solid var(--on-ink-2);
+}
+
+.gap[data-state="intermittent"] {
+  border-left: 1px dashed var(--signal);
+}
+
+.note {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-ink);
+  font-size: var(--fs-small);
+  color: var(--on-ink-2);
+  max-width: 52ch;
+}
+
+@media (min-width: 36rem) {
+  .zones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .zoneGroup {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    align-items: center;
+  }
+
+  .zoneGroup:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zone {
+    min-height: 11rem;
+  }
+
+  .gap {
+    width: 100%;
+    height: 0;
+    border-left: 0;
+    border-top: 1px solid transparent;
+  }
+
+  .gap[data-state="live"] {
+    border-left: 0;
+    border-top: 1px solid var(--on-ink-2);
+  }
+
+  .gap[data-state="intermittent"] {
+    border-left: 0;
+    border-top: 1px dashed var(--signal);
+  }
+}
+
+@media (min-width: 64rem) {
+  .panel {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .facts > div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .facts dt {
+    padding-top: 0.1875rem;
+  }
+}
+
+/* Motion: switching target eases the new panel in; its two halves arrive in turn. */
+.panel > * {
+  animation: explorerIn 0.5s var(--ease-out) backwards;
+}
+
+.panel > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+@keyframes explorerIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}

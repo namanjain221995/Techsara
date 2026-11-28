@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Booking widget.
+   The class names are shared with content/booking-widget.html and
+   public/legacy/book.js, which builds the calendar and drives the steps.
+   Loaded only by /book. Uses the tokens from app/globals.css.
+   ========================================================================== */
+
+.book-section {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3.5rem, 7vw, 6rem);
+  scroll-margin-top: var(--header-h);
+}
+
+/* Step indicator -------------------------------------------------------------- */
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.steps .step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+.steps .step .num {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps .step.active {
+  color: var(--text);
+}
+
+.steps .step.active .num {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.steps .step.done .num {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.steps .bar {
+  flex: 1;
+  max-width: 4rem;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+@media (max-width: 34rem) {
+  /* On a phone only the current step keeps its label; the others show their number. */
+  .steps .step:not(.active) {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .steps .step:not(.active) .num {
+    font-size: var(--fs-micro);
+  }
+}
+
+/* Layout ---------------------------------------------------------------------- */
+
+.book-grid {
+  display: grid;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-3);
+  overflow: hidden;
+}
+
+.book-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ink-950);
+  color: var(--on-ink-2);
+}
+
+.book-side .label {
+  color: var(--on-ink-3);
+}
+
+.book-side h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  color: var(--on-ink);
+}
+
+.book-side .lead {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--on-ink-2);
+}
+
+.book-side-meta {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule-ink);
+  font-size: var(--fs-small);
+  color: var(--on-ink);
+}
+
+.book-side-meta .row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.book-side-meta svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.book-side-bullets {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.book-side-bullets li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.book-side-bullets svg {
+  margin-top: 0.25rem;
+  color: var(--signal);
+}
+
+.book-main {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.book-step {
+  display: none;
+}
+
+.book-step.is-active {
+  display: block;
+}
+
+.book-step > h3 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+}
+
+.book-step .sub {
+  margin: 0.5rem 0 1.5rem;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.book-step .sub strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (min-width: 60rem) {
+  .book-grid {
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+}
+
+/* Calendar -------------------------------------------------------------------- */
+
+.cal {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cal-nav h4 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cal-arrows {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.cal-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-2);
+  color: var(--text);
+}
+
+.cal-arrow svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.cal-arrow:hover:not(:disabled) {
+  border-color: var(--navy);
+}
+
+.cal-arrow:disabled {
+  opacity: 0.35;
+}
+
+.cal-dow,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.cal-dow {
+  margin-bottom: 0.25rem;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  min-height: 2.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.cal-day:hover:not(:disabled) {
+  border-color: var(--navy);
+}
+
+.cal-day.today {
+  border-color: var(--rule-strong);
+  font-weight: 600;
+}
+
+.cal-day.selected {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Unavailable days stay legible but are clearly not actionable. */
+.cal-day:disabled {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-strong);
+}
+
+.cal-day.muted {
+  visibility: hidden;
+}
+
+.cal-slots-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+}
+
+.cal-slots-tz {
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.cal-slots-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  max-height: 19rem;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.slot {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.slot:hover {
+  border-color: var(--navy);
+}
+
+.slot.selected {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.cal-empty {
+  grid-column: 1 / -1;
+  padding: 1.5rem 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+@media (min-width: 48rem) {
+  .cal {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+/* Form ------------------------------------------------------------------------ */
+
+.form-grid {
+  display: grid;
+  gap: 1.125rem;
+}
+
+@media (min-width: 36rem) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid .field.full {
+    grid-column: 1 / -1;
+  }
+}
+
+.book-privacy {
+  margin-top: 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.book-error {
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.book-actions .meta {
+  flex: 1 1 14rem;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+
+.book-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: book-spin 0.8s linear infinite;
+}
+
+@keyframes book-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Confirmation ---------------------------------------------------------------- */
+
+.confirm-wrap {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.confirm-check {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  color: var(--success);
+}
+
+.confirm-check svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.confirm-wrap .sub {
+  margin: 0;
+  max-width: 52ch;
+}
+
+.confirm-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  margin: 0.5rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.confirm-card dt,
+.confirm-card dd {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.confirm-card dt {
+  padding-right: 2rem;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.confirm-card dd {
+  font-size: 0.9375rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.confirm-note {
+  max-width: 60ch;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.confirm-note a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Honeypot: off screen for everyone, skipped by keyboard and assistive technology. */
+.book-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

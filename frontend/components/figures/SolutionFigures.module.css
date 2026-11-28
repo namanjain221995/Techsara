@@ -1,0 +1,470 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+/* Looping motion runs only while the figure is on screen, and stops when paused. The
+   check for the reveal script means that without it nothing is ever left frozen. */
+:global(.reveal-ready) figure[data-inview="false"] .loop,
+figure[data-paused] .loop {
+  animation-play-state: paused;
+}
+
+/* Talent: the radar --------------------------------------------------------------- */
+
+.rings circle,
+.rings path {
+  fill: none;
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+}
+
+.rings path {
+  stroke: var(--on-ink-3);
+}
+
+/* The plate behind the centre label: the hero's own colour, so it reads as a gap. */
+.plate {
+  fill: var(--ink-950, #0a0b1f);
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+}
+
+/* Drawn around the centre of the radar, so it turns about its own origin. */
+.sweep {
+  animation: sweep 6s linear infinite;
+}
+
+.trail {
+  fill: rgba(226, 160, 63, 0.075);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.candidate,
+.picked,
+.halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.candidate {
+  fill: var(--periwinkle, #a9b0ff);
+  opacity: 0.55;
+  animation: ping 6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.picked {
+  fill: var(--signal);
+  animation: pingPicked 6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.halo {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1;
+  opacity: 0.55;
+  animation: halo 6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.link {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.6;
+  animation: linkFlow 1.6s linear infinite;
+}
+
+.core {
+  fill: var(--on-ink);
+}
+
+.coreRing {
+  fill: none;
+  stroke: var(--on-ink-2);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coreRing 3s ease-in-out infinite;
+}
+
+.legend text {
+  fill: var(--on-ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The legend dots are plain keys: they do not light with the sweep. */
+.legend .candidate,
+.legend .picked {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The moment the sweep arrives is the start of each loop: bright, then fading back. */
+@keyframes ping {
+  0% {
+    opacity: 1;
+    transform: scale(1.9);
+  }
+
+  14% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  60%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+}
+
+@keyframes pingPicked {
+  0% {
+    transform: scale(1.7);
+  }
+
+  16%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes linkFlow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes coreRing {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.15;
+    transform: scale(1.5);
+  }
+}
+
+/* Team: the constellation --------------------------------------------------------- */
+
+.orbit {
+  fill: none;
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 10;
+  animation: orbitDash 30s linear infinite;
+}
+
+/* Each role floats a little, and takes a turn being lit: a round of the team. */
+.role {
+  animation: float 5.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+
+/* Solid, so the dotted orbit passes behind each role instead of through its name. */
+.scene .role rect {
+  fill: #12142f;
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+  animation: turn 9s linear infinite;
+  animation-delay: calc(var(--i) * 1.5s);
+}
+
+.role text {
+  fill: var(--on-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.scene .role[data-lead] rect {
+  fill: #241f24;
+  stroke: var(--signal);
+  animation: none;
+}
+
+@keyframes orbitDash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-2.5px);
+  }
+
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+/* Lit for a sixth of the round, then back to rest. */
+@keyframes turn {
+  0%,
+  16%,
+  100% {
+    fill: #12142f;
+    stroke: var(--rule-ink-strong);
+  }
+
+  4%,
+  10% {
+    fill: #23274f;
+    stroke: var(--periwinkle, #a9b0ff);
+  }
+}
+
+/* Project: the plan ----------------------------------------------------------------- */
+
+.axis text {
+  fill: var(--on-ink-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.axis path {
+  fill: none;
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+}
+
+.stageLabel {
+  fill: var(--on-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.scene .track {
+  fill: rgba(244, 243, 238, 0.04);
+  stroke: var(--rule-ink-strong);
+  stroke-width: 1;
+}
+
+/* A stage fills from its start as the marker crosses it. At rest every stage is full. */
+.scene .fill {
+  fill: var(--periwinkle, #a9b0ff);
+  stroke: none;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: 9s linear infinite;
+}
+
+.fill[data-stage="1"] {
+  animation-name: stage1;
+}
+
+.fill[data-stage="2"] {
+  animation-name: stage2;
+}
+
+.fill[data-stage="3"] {
+  animation-name: stage3;
+}
+
+.scene .fill[data-stage="4"] {
+  fill: var(--signal);
+  opacity: 0.85;
+  animation-name: stage4;
+}
+
+.marker {
+  opacity: 0;
+  animation: marker 9s linear infinite;
+}
+
+.marker path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.25;
+}
+
+.marker circle {
+  fill: var(--signal);
+}
+
+.done circle {
+  fill: rgba(226, 160, 63, 0.14);
+  stroke: var(--signal);
+  stroke-width: 1;
+}
+
+.done path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.done {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: done 9s linear infinite;
+}
+
+/* The marker crosses the 340-unit plan in the first 84% of each loop; the picture then
+   holds complete, and fades to begin again. Each stage's window is where it sits on that
+   crossing. */
+@keyframes marker {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  84% {
+    opacity: 1;
+    transform: translateX(339px);
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateX(339px);
+  }
+}
+
+@keyframes stage1 {
+  0% {
+    opacity: 0.6;
+    transform: scaleX(0);
+  }
+
+  27%,
+  94% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stage2 {
+  0%,
+  17% {
+    opacity: 0.6;
+    transform: scaleX(0);
+  }
+
+  44.5%,
+  94% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stage3 {
+  0%,
+  37% {
+    opacity: 0.6;
+    transform: scaleX(0);
+  }
+
+  71.5%,
+  94% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stage4 {
+  0%,
+  64% {
+    opacity: 0.85;
+    transform: scaleX(0);
+  }
+
+  84%,
+  94% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes done {
+  0%,
+  82% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+
+  86% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  90%,
+  96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+/* The roadmap at the centre is solid too, for the same reason. */
+.scene .hub.hub rect {
+  fill: #171a3f;
+}

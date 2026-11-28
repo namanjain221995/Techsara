@@ -1,0 +1,407 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding-block: 0.5rem;
+  color: var(--on-ink);
+}
+
+/* Desktop navigation -------------------------------------------------------- */
+
+.nav {
+  display: none;
+  flex: 1;
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  gap: 0.125rem;
+}
+
+.item {
+  display: flex;
+}
+
+.link,
+.trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--header-h);
+  padding: 0 0.875rem;
+  background: none;
+  border: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--on-ink-2);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.link:hover,
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.link[aria-current="page"],
+.trigger[data-active] {
+  color: var(--on-ink);
+}
+
+/* The current section is marked by a signal-coloured rule and by weight, not colour alone. */
+.link[aria-current="page"],
+.trigger[data-active] {
+  font-weight: 600;
+}
+
+.link[aria-current="page"]::after,
+.trigger[data-active]::after {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal);
+}
+
+.trigger svg {
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.cta {
+  display: none;
+  order: 2;
+  flex: none;
+  margin-left: auto;
+}
+
+/* Menu panels --------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding-block: 2.25rem 2.75rem;
+  background: var(--ink-900);
+  border-block: 1px solid var(--rule-ink);
+  box-shadow: 0 28px 48px -28px rgba(0, 0, 0, 0.7);
+}
+
+.panelInner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.panelIntro {
+  grid-column: 1 / span 3;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--on-ink);
+}
+
+.panelText {
+  font-size: 0.9375rem;
+  color: var(--on-ink-2);
+}
+
+.panelCols {
+  grid-column: 5 / span 8;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.panelCols[data-cols="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panelCols[data-cols="1"] .panelList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.panelHeading {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.panelLink {
+  display: block;
+  padding: 0.4375rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--on-ink-2);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.panelLink span {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--on-ink-3);
+}
+
+.panelLink:hover,
+.panelLink[aria-current="page"] {
+  color: var(--on-ink);
+}
+
+/* Mobile sheet -------------------------------------------------------------- */
+
+.toggle {
+  order: 3;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--rule-ink-strong);
+  border-radius: var(--radius-2);
+  color: var(--on-ink);
+}
+
+.sheet {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.5rem var(--gutter) 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink-950);
+}
+
+.sheetList > li {
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--on-ink);
+}
+
+.sheetLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.sheetPlus {
+  flex: none;
+  color: var(--on-ink-3);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.sheetLink[aria-expanded="true"] .sheetPlus {
+  transform: rotate(45deg);
+}
+
+.sheetSection {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 0.25rem 0 1.5rem;
+}
+
+.sheetSection > div {
+  width: 100%;
+}
+
+.sheetHeading {
+  margin-bottom: 0.25rem;
+}
+
+.sheetSubLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  color: var(--on-ink-2);
+}
+
+.sheetFoot {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+@media (min-width: 40rem) {
+  .cta {
+    display: inline-flex;
+  }
+
+  .toggle {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .nav {
+    display: flex;
+  }
+
+  .toggle,
+  .sheet {
+    display: none;
+  }
+
+  .cta {
+    margin-left: 0;
+  }
+}
+
+/* Motion ---------------------------------------------------------------------- */
+
+/* A menu or the sheet eases in each time it is shown: removing `hidden` starts these
+   afresh. Closing stays immediate. The fill is backwards only, so nothing is left
+   transformed once the entrance has finished. */
+.panel {
+  animation: panelIn 0.32s var(--ease-out) backwards;
+}
+
+.panelIntro,
+.panelCols > * {
+  animation: panelItemIn 0.5s var(--ease-out) backwards;
+}
+
+.panelCols > :nth-child(1) {
+  animation-delay: 50ms;
+}
+
+.panelCols > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.panelCols > :nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.sheet {
+  animation: sheetIn 0.3s var(--ease-out) backwards;
+}
+
+.sheetList > li,
+.sheetFoot {
+  animation: panelItemIn 0.5s var(--ease-out) backwards;
+}
+
+.sheetList > li:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.sheetList > li:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.sheetList > li:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.sheetList > li:nth-child(4) {
+  animation-delay: 160ms;
+}
+
+.sheetList > li:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.sheetList > li:nth-child(n + 6) {
+  animation-delay: 240ms;
+}
+
+.sheetFoot {
+  animation-delay: 300ms;
+}
+
+.sheetSection {
+  animation: panelItemIn 0.35s var(--ease-out) backwards;
+}
+
+/* The rule under the current item, and a quieter one that grows under a hovered item. */
+.link::before,
+.trigger::before {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--on-ink-3);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.link:hover::before,
+.trigger:hover::before,
+.trigger[aria-expanded="true"]::before {
+  transform: scaleX(1);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes panelItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}

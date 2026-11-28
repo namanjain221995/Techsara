@@ -21,7 +21,6 @@ export const TOPIC_OPTIONS: TopicOption[] = [
 ];
 
 const CONTACT_ENDPOINT = "/api/contact-message";
-const AUTO_POPUP_SESSION_KEY = "techsara:autoContactShown";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // A name is letters plus the punctuation real names use. Without this, "45654654"
@@ -240,6 +239,8 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
       phoneNumber: raw.phone.trim(),
       discussionTopic: buildDiscussionTopic(raw.topic, raw.otherTopic || ""),
       notes: raw.message || "",
+      // Honeypot: empty for people, checked and removed by the API route.
+      confirm_ref: raw.confirm_ref || "",
     };
 
     setSubmitting(true);
@@ -258,15 +259,12 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
           /* not JSON */
         }
         throw new Error(
-          isValidation
-            ? "Please fill out the full form before submitting."
-            : "Something went wrong. Please try again.",
+          res.status === 429
+            ? "Too many attempts. Please wait a few minutes and try again."
+            : isValidation
+              ? "Please fill out the full form before submitting."
+              : "Something went wrong. Please try again.",
         );
-      }
-      try {
-        window.sessionStorage.setItem(AUTO_POPUP_SESSION_KEY, "1");
-      } catch {
-        /* sessionStorage unavailable */
       }
       window.dispatchEvent(new CustomEvent("techsara:userEngaged"));
       setSubmitted(true);
@@ -399,7 +397,7 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
             className="custom-select__trigger"
             aria-haspopup="listbox"
             aria-expanded={topicOpen}
-            aria-invalid={!!fieldErrors.topic}
+            aria-describedby={fieldErrors.topic ? "contact-topic-error" : undefined}
             onClick={() => {
               clearError("topic");
               if (topicOpen) {
@@ -453,7 +451,7 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
               ref={panelRef}
               className="custom-select__panel is-open"
               role="listbox"
-              data-lenis-prevent="true"
+             
               style={{
                 position: "fixed",
                 top: panelPos.top,
@@ -484,7 +482,7 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
           )}
         </div>
         {fieldErrors.topic && (
-          <span className="contact-field-error" role="alert">{fieldErrors.topic}</span>
+          <span id="contact-topic-error" className="contact-field-error" role="alert">{fieldErrors.topic}</span>
         )}
       </label>
 
@@ -527,6 +525,16 @@ export default function ContactForm({ variant = "modal", defaultTopic = "", onCl
           <span className="contact-field-error" role="alert">{fieldErrors.message}</span>
         )}
       </label>
+
+      {/* Left empty by people; filled only by automated form fillers. Its name and label
+          are deliberately meaningless, so a browser's own form-fill has nothing to match
+          and never completes it for a real visitor. */}
+      <div className="form-trap" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input type="text" name="confirm_ref" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
       {serverError && (
         <p className="contact-form-error" role="alert">{serverError}</p>

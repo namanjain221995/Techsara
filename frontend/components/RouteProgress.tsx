@@ -33,8 +33,9 @@ export default function RouteProgress() {
     return () => document.removeEventListener("click", handler, true);
   }, []);
 
+  // The route has changed, so the navigation the bar was tracking is over.
   useEffect(() => {
-    if (active) setActive(false);
+    setActive(false);
   }, [pathname]);
 
   if (!active) return null;

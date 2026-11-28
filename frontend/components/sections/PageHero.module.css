@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(3rem, 6.5vw, 5.5rem);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.copy {
+  display: grid;
+  gap: 1.375rem;
+  justify-items: start;
+  align-content: start;
+}
+
+.title {
+  max-width: 20ch;
+}
+
+.lead {
+  max-width: 60ch;
+}
+
+.crumbs {
+  margin-bottom: 0.5rem;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-micro);
+  color: var(--on-ink-3);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin: 0 0.625rem;
+  color: var(--rule-ink-strong);
+}
+
+.crumbs a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--on-ink-2);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.crumbs a:hover {
+  border-color: currentColor;
+}
+
+.crumbs span {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.aside {
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .inner[data-has-aside="default"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+}
+
+/* A wide figure sits beside the copy only once it can be large enough to read. */
+.inner[data-has-aside="wide"] .aside {
+  max-width: 46rem;
+}
+
+@media (min-width: 75rem) {
+  .inner[data-has-aside="wide"] {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+  }
+
+  .inner[data-has-aside="wide"] .aside {
+    max-width: none;
+  }
+}
+
+/* Entrance -------------------------------------------------------------------- */
+
+/* On load the copy arrives in reading order and the aside eases in beside it. Each rule
+   only describes where an element starts from: with animation unavailable or switched
+   off, everything is simply in place.
+
+   The headline, the lead paragraph and the aside are never made transparent. One of them
+   is always the largest thing on screen, and a browser only counts an element as painted
+   once it is visible, so fading them in would delay the page's measured loading time.
+   They slide into place fully visible instead; the smaller pieces fade. */
+.copy > * {
+  animation: heroRise 0.8s var(--ease-out) backwards;
+}
+
+.copy > .title {
+  animation: heroSettle 0.9s var(--ease-out) backwards;
+}
+
+.copy > .lead {
+  animation: heroSettle 0.9s var(--ease-out) 0.05s backwards;
+}
+
+.actions {
+  animation-delay: 0.26s;
+}
+
+.aside {
+  animation: heroAside 1s var(--ease-out) backwards;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes heroSettle {
+  from {
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes heroAside {
+  from {
+    transform: translateY(1.5rem) scale(0.985);
+  }
+}

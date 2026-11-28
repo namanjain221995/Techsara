@@ -1,0 +1,263 @@
+.section {
+  position: relative;
+}
+
+.top {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.title {
+  font-size: clamp(2.125rem, 1.2rem + 2.6vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.title span {
+  display: block;
+}
+
+/* One phrase carries the emphasis: brand navy, set in italic. */
+.title em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+/* Pathway: Talent -> Technology -> Business impact ---------------------------- */
+
+.pathway {
+  --node: 0.75rem;
+  position: relative;
+  display: grid;
+  gap: 1.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Track and progress run vertically on small screens, horizontally from 40rem. */
+.pathway::before,
+.pathway::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--node) / 2);
+  bottom: calc(var(--node) / 2 + 0.375rem);
+  left: calc(var(--node) / 2 - 0.5px);
+  width: 1px;
+}
+
+.pathway::before {
+  background: var(--rule-strong);
+}
+
+.pathway::after {
+  background: var(--navy);
+  transform-origin: top left;
+  transition: transform 1.4s var(--ease) 0.15s;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  background: var(--navy);
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+  transition-delay: calc(0.15s + var(--i) * 0.55s);
+}
+
+.step:last-child .node {
+  background: var(--signal);
+  border-color: var(--signal-deep);
+}
+
+.stepLabel {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+/* Before the section has been seen, the line is undrawn and the nodes are hollow.
+   This state only exists once the reveal script is running, so without scripts (or
+   with reduced motion) the finished diagram is what renders. */
+:global(.reveal-ready) .pathway:not(:global(.is-in))::after {
+  transform: scale(0);
+}
+
+:global(.reveal-ready) .pathway:not(:global(.is-in)) .node {
+  background: var(--paper);
+  border-color: var(--rule-strong);
+}
+
+/* The photograph sits under the pathway, filling the height the copy beside it needs. */
+.photo {
+  margin-top: 1rem;
+}
+
+/* Body ------------------------------------------------------------------------ */
+
+.body {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.opening {
+  font-family: var(--font-display);
+  font-size: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.mission {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin-block: 0.5rem;
+  padding: 0.25rem 0 0.375rem 1.5rem;
+  border-left: 2px solid var(--navy);
+}
+
+.missionStatement {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+
+.missionText {
+  color: var(--text-2);
+}
+
+/* Supporting themes ----------------------------------------------------------- */
+
+.themes {
+  display: grid;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.theme {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.125rem;
+  row-gap: 0.375rem;
+  align-items: start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.themeIcon {
+  grid-row: 1 / span 2;
+  color: var(--navy);
+}
+
+.themeTitle {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.themeText {
+  grid-column: 2;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+@media (min-width: 40rem) {
+  .pathway {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    max-width: 30rem;
+  }
+
+  .pathway::before,
+  .pathway::after {
+    top: calc(var(--node) / 2 - 0.5px);
+    bottom: auto;
+    left: calc(var(--node) / 2);
+    right: calc(33.333% - var(--node) / 2);
+    width: auto;
+    height: 1px;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .themes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .theme {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.75rem 0 0;
+    border-bottom: 0;
+  }
+
+  .themeIcon {
+    grid-row: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .themeText {
+    grid-column: 1;
+    max-width: 34ch;
+  }
+}
+
+@media (min-width: 64rem) {
+  .top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .head {
+    grid-column: 1 / span 6;
+  }
+
+  .body {
+    grid-column: 8 / span 5;
+    padding-top: 2.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.reveal-ready) .pathway:not(:global(.is-in))::after {
+    transform: none;
+  }
+
+  :global(.reveal-ready) .pathway:not(:global(.is-in)) .node {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+}

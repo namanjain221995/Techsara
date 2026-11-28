@@ -55,8 +55,16 @@
     }
   })();
 
+  // Building a formatter is slow, and the schedule below asks for one a few thousand
+  // times with only two distinct sets of options. Each (zone, options) pair is built once.
+  const formatterCache = new Map();
   function zonedParts(utcMs, timeZone, opts) {
-    const dtf = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone }, opts));
+    const cacheKey = timeZone + '|' + JSON.stringify(opts);
+    let dtf = formatterCache.get(cacheKey);
+    if (!dtf) {
+      dtf = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone }, opts));
+      formatterCache.set(cacheKey, dtf);
+    }
     const p = {};
     dtf.formatToParts(new Date(utcMs)).forEach((x) => {
       if (x.type !== 'literal') p[x.type] = x.value;
@@ -338,6 +346,8 @@
       phoneNumber: formDetails.phone || '',
       discussionTopic: buildDiscussionTopic(formDetails),
       notes: formDetails.notes || '',
+      // Honeypot: empty for people, checked and removed by the API route.
+      confirm_ref: formDetails.confirm_ref || '',
       date: when.date,
       time: when.time,
       ampm: when.ampm,
@@ -355,6 +365,10 @@
       try { detail = await res.text(); } catch (_) {}
       const err = new Error(`Booking failed (HTTP ${res.status})${detail ? ' - ' + detail : ''}`);
       err.status = res.status;
+      // What the visitor sees. The raw response stays in the console for debugging.
+      err.userMessage = res.status === 429
+        ? 'Too many attempts. Please wait a few minutes and try again.'
+        : 'We could not complete the booking. That time may have just been taken. Please pick another time or try again.';
       throw err;
     }
     return res.json().catch(() => ({}));
@@ -379,7 +393,7 @@
     let html = '';
     // Leading muted days
     for (let i = firstDow - 1; i >= 0; i--) {
-      html += `<button class="cal-day muted" tabindex="-1">${prevDays - i}</button>`;
+      html += `<button type="button" class="cal-day muted" tabindex="-1" disabled aria-hidden="true">${prevDays - i}</button>`;
     }
     for (let d = 1; d <= daysInMonth; d++) {
       const date = new Date(cursorMonth.getFullYear(), cursorMonth.getMonth(), d);
@@ -389,13 +403,14 @@
       const hasSlots = schedule.has(key);
       const isToday = date.getTime() === today.getTime();
       const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
-      html += `<button class="cal-day${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}" ${hasSlots ? '' : 'disabled'} data-key="${key}" data-iso="${date.toISOString()}">${d}</button>`;
+      const dayLabel = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + (hasSlots ? '' : ', unavailable');
+      html += `<button type="button" class="cal-day${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}" ${hasSlots ? '' : 'disabled'} aria-label="${dayLabel}" aria-pressed="${isSelected ? 'true' : 'false'}" data-key="${key}" data-iso="${date.toISOString()}">${d}</button>`;
     }
     // Trailing muted to fill last row
     const totalCells = firstDow + daysInMonth;
     const trailing = (7 - (totalCells % 7)) % 7;
     for (let i = 1; i <= trailing; i++) {
-      html += `<button class="cal-day muted" tabindex="-1">${i}</button>`;
+      html += `<button type="button" class="cal-day muted" tabindex="-1" disabled aria-hidden="true">${i}</button>`;
     }
     $('#cal-grid').innerHTML = html;
   }
@@ -416,7 +431,7 @@
       return;
     }
     body.innerHTML = list.map((slot) => `
-      <button class="slot${selectedSlot && selectedSlot.ms === slot.ms ? ' selected' : ''}" data-ms="${slot.ms}">${fmtTime(slot.ms)}</button>
+      <button type="button" class="slot${selectedSlot && selectedSlot.ms === slot.ms ? ' selected' : ''}" aria-pressed="${selectedSlot && selectedSlot.ms === slot.ms ? 'true' : 'false'}" data-ms="${slot.ms}">${fmtTime(slot.ms)}</button>
     `).join('');
   }
 
@@ -436,7 +451,11 @@
       s.classList.toggle('active', idx === n);
       s.classList.toggle('done', idx < n);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Bring the widget back to the top of the view, not the page: the page now opens
+    // with a header band above it.
+    const widget = document.querySelector('.book-section');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (widget) widget.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
   // --- Wire events ---
@@ -462,6 +481,9 @@
       renderCalendar();
       renderSlots();
       syncNextButton();
+      // The grid was rebuilt, which drops keyboard focus; put it back on the chosen day.
+      const chosenDay = $('#cal-grid .cal-day.selected');
+      if (chosenDay) chosenDay.focus();
     });
 
     $('#slots-body').addEventListener('click', (e) => {
@@ -472,6 +494,8 @@
       selectedSlot = list.find((s) => s.ms === ms) || null;
       renderSlots();
       syncNextButton();
+      const chosenSlot = $('#slots-body .slot.selected');
+      if (chosenSlot) chosenSlot.focus();
     });
 
     $('#slots-tz').textContent = tz;
@@ -557,11 +581,7 @@
       try {
         await postBooking(details);
 
-        // Booking succeeded - suppress the auto-contact popup for the rest of this session
-        try {
-          window.sessionStorage.setItem('techsara:autoContactShown', '1');
-        } catch (_) { /* sessionStorage may be unavailable in some private modes */ }
-        // Tell AutoContactPopup the user has engaged so subsequent CTA clicks show a toast
+        // Tell the contact dialog host the visitor has engaged, so later CTA clicks show a toast
         try {
           window.dispatchEvent(new CustomEvent('techsara:userEngaged'));
         } catch (_) {}
@@ -593,7 +613,7 @@
           variant: 'error',
         });
         if (errorEl) {
-          errorEl.textContent = (err && err.message) ? err.message : 'Something went wrong. Please try again.';
+          errorEl.textContent = (err && err.userMessage) ? err.userMessage : 'Something went wrong. Please try again.';
           errorEl.hidden = false;
         } else {
           alert('Sorry, we couldn\'t complete your booking. Please try again.');

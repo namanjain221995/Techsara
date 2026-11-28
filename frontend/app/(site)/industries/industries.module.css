@@ -1,0 +1,110 @@
+/* The jump links, as a strip under the hero. */
+.jump {
+  padding-block: 1.75rem 1.25rem;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.jump ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--col-gap);
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jump a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--rule-ink);
+  font-size: var(--fs-small);
+  color: var(--on-ink-2);
+  transition: color var(--t-fast) var(--ease);
+}
+
+@media (min-width: 64rem) {
+  .jump ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.jump a:hover {
+  color: var(--on-ink);
+}
+
+.industry {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  scroll-margin-top: var(--header-h);
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.index {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--signal-deep);
+}
+
+.context {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 42ch;
+}
+
+.services {
+  margin-top: 0.75rem;
+}
+
+.services ul {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.services a:hover {
+  border-color: currentColor;
+}
+
+.subhead {
+  margin: 0 0 0.875rem;
+}
+
+.body > .subhead:not(:first-child) {
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 64rem) {
+  .industry {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .head {
+    grid-column: 1 / span 4;
+  }
+
+  .body {
+    grid-column: 6 / span 7;
+  }
+}

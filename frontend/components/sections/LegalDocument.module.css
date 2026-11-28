@@ -1,0 +1,44 @@
+.section {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem);
+}
+
+.inner {
+  display: grid;
+  /* minmax(0, 1fr) lets long URLs in the text wrap instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  max-width: 54rem;
+}
+
+.lead {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.body {
+  max-width: none;
+}
+
+.body :global(h2):first-child {
+  margin-top: 0;
+}
+
+.body :global(address) {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.body :global(.legal-contact),
+.body :global(.legal-acknowledgement) {
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--navy);
+  border-radius: var(--radius-2);
+  color: var(--text);
+}
