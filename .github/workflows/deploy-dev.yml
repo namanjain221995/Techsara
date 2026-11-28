@@ -24,6 +24,13 @@ jobs:
           script: |
             set -e
 
+            # The dev server holds no credentials for the article store, so it reads the
+            # published articles from production's public, read-only API instead. These are
+            # addresses, not secrets: where lib/insights.ts reads from, and the public host
+            # that article cover images are served from (see lib/content-images.ts).
+            export INSIGHTS_FALLBACK_ORIGIN=https://www.techsarasolutions.com
+            export INSIGHTS_IMAGE_HOSTS=techsara-website-content.s3.us-east-1.amazonaws.com
+
             echo ">>> Pulling latest dev code..."
             cd /home/ec2-user/techsara
             git fetch origin && git checkout -B dev origin/dev && git reset --hard origin/dev
@@ -36,7 +43,8 @@ jobs:
             npm run build
 
             echo ">>> Restarting Frontend (PM2)..."
-            pm2 restart techsara-dev || pm2 start npm --name "techsara-dev" -- start
+            # --update-env hands the variables exported above to the running process.
+            pm2 restart techsara-dev --update-env || pm2 start npm --name "techsara-dev" -- start
             pm2 save
 
             echo ">>> Dev deployment complete! (served via Cloudflare Tunnel)"
