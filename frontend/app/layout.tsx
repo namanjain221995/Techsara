@@ -129,7 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Techsara llms.txt" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link rel="me" href={SITE.linkedIn} />
-        <link rel="preload" as="image" href="/assets/techsara-round.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/assets/techsara-brand.webp" fetchPriority="high" />
         {/* Brand + site entity for Google Knowledge Graph and AI search. */}
         <script
           type="application/ld+json"
@@ -148,7 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div id="app-splash" aria-hidden="true">
           <div className="app-splash-inner">
-            <img src="/assets/techsara-round.webp" alt="Techsara" className="app-splash-logo" />
+            <img src="/assets/techsara-brand.webp" alt="Techsara" className="app-splash-logo" />
             <span className="app-splash-brand">TECHSARA</span>
             <div className="app-splash-spinner" />
           </div>
