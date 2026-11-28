@@ -148,7 +148,7 @@ export function organizationJsonLd() {
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE.url,
-    logo: `${SITE.url}/assets/techsara-logo.png`,
+    logo: `${SITE.url}/assets/techsara-logo-full.png`,
     description: SITE.description,
     foundingDate: "2021",
     areaServed: [
@@ -195,7 +195,7 @@ export function professionalServiceJsonLd() {
     name: SITE.legalName,
     url: SITE.url,
     image: `${SITE.url}${SITE.ogImage}`,
-    logo: `${SITE.url}/assets/techsara-logo.png`,
+    logo: `${SITE.url}/assets/techsara-logo-full.png`,
     telephone: SITE.telephone,
     email: SITE.email,
     priceRange: "$$",
