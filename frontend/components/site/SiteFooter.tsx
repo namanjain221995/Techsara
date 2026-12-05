@@ -35,7 +35,7 @@ export default function SiteFooter() {
   );
 
   return (
-    <footer className={`site-footer surface-ink ${styles.footer}`} data-site-footer>
+    <footer className={`site-footer surface-navy ${styles.footer}`} data-site-footer>
       <div className="container">
         <div className={styles.lead}>
           {/* One line of thought, set as two: the two halves of the business, then the

@@ -60,10 +60,10 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className={`site-header surface-ink ${styles.header}`}>
+    <header className={`site-header surface-navy ${styles.header}`}>
       <div className={`container ${styles.bar}`}>
         <Link href="/" className={styles.brand} aria-label="Techsara home">
-          <Logo height={28} />
+          <Logo height={36} />
         </Link>
 
         <HeaderNav items={PRIMARY_NAV} menus={menus} />

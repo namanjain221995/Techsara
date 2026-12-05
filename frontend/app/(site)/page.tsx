@@ -12,7 +12,7 @@ import TypicalSystems from "@/components/home/TypicalSystems";
 import ConsultationCta from "@/components/sections/ConsultationCta";
 import { breadcrumbJsonLd, homeOfferCatalogJsonLd, homePageJsonLd, jsonLdScript, pageOpenGraph, SITE } from "@/lib/seo";
 
-const title = "IT Staffing, Recruiting & AI Solutions Company USA | Techsara";
+const title = "AI Development Company USA | Techsara";
 const description =
   "Techsara is a US recruiting and staffing firm with an AI and technology practice: technology, healthcare and professional staffing, plus enterprise AI from strategy to deployment.";
 

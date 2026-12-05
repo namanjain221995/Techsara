@@ -43,7 +43,7 @@ const fontVariables = `${newsreader.variable} ${plexSans.variable}`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Techsara | IT Staffing, Recruiting & AI Solutions Company USA",
+    default: "Techsara | AI Development Company USA",
     // Child pages set just their page name; this stamps the brand on every title.
     template: "%s | Techsara",
   },
@@ -86,20 +86,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: SITE.url,
-    title: "Techsara | IT Staffing, Recruiting & AI Solutions Company USA",
+    title: "Techsara | AI Development Company USA",
     description: SITE.description,
     images: [
       {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: "Techsara | IT Staffing, Recruiting & AI Solutions Company USA",
+        alt: "Techsara | AI Development Company USA",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Techsara | IT Staffing, Recruiting & AI Solutions Company USA",
+    title: "Techsara | AI Development Company USA",
     description: SITE.description,
     site: SITE.twitter,
     creator: SITE.twitter,
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0B1F",
+  themeColor: "#272A61",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

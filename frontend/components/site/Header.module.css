@@ -102,7 +102,7 @@
   left: 0;
   right: 0;
   padding-block: 2.25rem 2.75rem;
-  background: var(--ink-900);
+  background: var(--navy);
   border-block: 1px solid var(--rule-ink);
   box-shadow: 0 28px 48px -28px rgba(0, 0, 0, 0.7);
 }
@@ -203,7 +203,7 @@
   padding: 0.5rem var(--gutter) 2rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--ink-950);
+  background: var(--navy);
 }
 
 .sheetList > li {
@@ -404,4 +404,10 @@
     opacity: 0;
     transform: translateY(-0.75rem);
   }
+}
+
+/* The header sits on the brand navy (#272a61). The quietest text tone falls under AA
+   contrast there, so inside the header it steps up to the secondary tone. */
+.header {
+  --on-ink-3: var(--on-ink-2);
 }

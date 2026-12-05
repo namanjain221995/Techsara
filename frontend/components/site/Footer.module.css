@@ -164,3 +164,9 @@
     gap: 1.5rem;
   }
 }
+
+/* The footer sits on the brand navy (#272a61). The quietest text tone falls under AA
+   contrast there, so inside the footer it steps up to the secondary tone. */
+.footer {
+  --on-ink-3: var(--on-ink-2);
+}
