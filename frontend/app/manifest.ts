@@ -3,7 +3,7 @@ import { SITE } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Techsara - AI Development & IT Staffing",
+    name: "Techsara - AI Development",
     short_name: SITE.name,
     description: SITE.description,
     start_url: "/",

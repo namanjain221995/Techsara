@@ -52,7 +52,7 @@ const fontVariables = `${inter.variable} ${instrumentSans.variable} ${jetbrainsM
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Techsara | AI Development & IT Staffing Company USA",
+    default: "Techsara | AI Development Company USA",
     // Child pages set just their page name; this stamps the brand on every title.
     template: "%s | Techsara",
   },
@@ -93,20 +93,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: SITE.url,
-    title: "Techsara | AI Development & IT Staffing Company USA",
+    title: "Techsara | AI Development Company USA",
     description: SITE.description,
     images: [
       {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: "Techsara | AI Development & IT Staffing Company USA",
+        alt: "Techsara | AI Development Company USA",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Techsara | AI Development & IT Staffing Company USA",
+    title: "Techsara | AI Development Company USA",
     description: SITE.description,
     site: SITE.twitter,
     creator: SITE.twitter,

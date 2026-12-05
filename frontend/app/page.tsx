@@ -14,7 +14,7 @@ import {
   SITE,
 } from "@/lib/seo";
 
-const title = "AI Development & IT Staffing Company USA | Techsara";
+const title = "AI Development Company USA | Techsara";
 const description =
   "Techsara is a Frisco, TX AI development, IT staffing, and cloud consulting company for US enterprises. We build and deploy production AI solutions and staff senior cloud and software engineering teams.";
 
