@@ -24,10 +24,27 @@
   color: #fff;
 }
 
-/* The wordmark beside the logo, a step larger. */
+/* Header text a step smaller than before, so the bar reads lighter. */
 .nav .brand {
-  font-size: 29px;
-  gap: 14px;
+  font-size: 22px;
+  gap: 10px;
+}
+
+.nav .brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-links > a,
+.nav-links > .nav-item-dropdown > .nav-dropdown-trigger {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+.nav .nav-actions .btn {
+  font-size: 14px;
+  padding: 10px 18px;
 }
 
 /* The white mark, in place of the raster logo made for a white bar. */
@@ -106,10 +123,6 @@
 }
 
 @media (max-width: 1024px) {
-  .nav .brand {
-    font-size: 24px;
-  }
-
   .nav.is-mobile-open .nav-links {
     border-top-color: var(--chrome-line);
   }
@@ -132,43 +145,176 @@
   }
 }
 
-/* Footer ---------------------------------------------------------------------- */
+/* Footer ----------------------------------------------------------------------
+   One footer for every page: a statement, four columns, a base line. */
 
-.footer {
+.footer.tsf {
   background: var(--chrome-navy);
   border-top: 1px solid var(--chrome-line);
+  padding: clamp(56px, 7vw, 96px) 0 32px;
   color: var(--chrome-text);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.footer .footer-top {
-  border-bottom-color: var(--chrome-line);
+.tsf ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.footer .footer-brand p,
-.footer .footer-col a,
-.footer .footer-col li,
-.footer .footer-bottom,
-.footer .footer-bottom p,
-.footer .footer-legal-link,
-.footer .footer-bottom-links a {
+.tsf a {
   color: var(--chrome-text);
+  text-decoration: none;
+  transition: color 0.16s ease;
 }
 
-.footer .footer-col h3,
-.footer .footer-col h4 {
+.tsf a:hover {
   color: #fff;
 }
 
-.footer .footer-col a:hover,
-.footer .footer-legal-link:hover,
-.footer .footer-bottom-links a:hover {
+.tsf-statement {
+  margin: 0;
+  padding-bottom: clamp(40px, 5vw, 64px);
+  border-bottom: 1px solid var(--chrome-line);
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 20px + 3.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: #fff;
 }
 
-.footer .footer-cta {
-  color: var(--chrome-navy);
+.tsf-statement span {
+  display: inline-block;
 }
 
-.footer .footer-cta .arrow path {
-  stroke: var(--chrome-navy);
+.tsf-statement em {
+  display: block;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tsf-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+
+.tsf-columns > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.tsf-heading {
+  margin: 0 0 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tsf-links {
+  display: grid;
+  gap: 2px;
+}
+
+.tsf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.tsf-links .tsf-more {
+  min-height: 0;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.tsf-offices {
+  display: grid;
+  gap: 16px;
+}
+
+.tsf-offices li {
+  display: grid;
+}
+
+.tsf-offices strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.tsf-contact {
+  margin-top: 20px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--chrome-line);
+}
+
+.tsf-contact a {
+  overflow-wrap: anywhere;
+}
+
+.tsf-base {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--chrome-line);
+  font-size: 13px;
+}
+
+.tsf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff !important;
+}
+
+.tsf-mark {
+  width: 28px;
+  height: 28px;
+  background: url("/brand/techsara-mark-white.svg") center / contain no-repeat;
+}
+
+.tsf-legal {
+  margin: 0;
+  color: var(--chrome-text);
+}
+
+.tsf-baselinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tsf-baselinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .tsf-columns {
+    grid-template-columns: 1fr 1.25fr 0.8fr 1.15fr;
+  }
+
+  .tsf-columns > div:last-child {
+    grid-column: auto;
+  }
+
+  .tsf-base {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 24px;
+  }
 }
