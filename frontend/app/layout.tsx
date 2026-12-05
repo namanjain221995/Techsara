@@ -6,6 +6,8 @@ import "./showcase.css";
 import "./book.css";
 import "./service.css";
 import "./blog.css";
+// Last, so it wins: the navy header and footer shared by every page.
+import "./brand-chrome.css";
 import AutoContactPopup from "@/components/AutoContactPopup";
 import AppLoader from "@/components/AppLoader";
 import RouteProgress from "@/components/RouteProgress";

@@ -1,0 +1,174 @@
+/* Brand navy header and footer (#272a61).
+   Loaded last, so it restyles every copy of the site header and footer at once: they all
+   share the .nav and .footer classes. Page content is not affected. */
+
+:root {
+  --chrome-navy: #272a61;
+  --chrome-text: rgba(255, 255, 255, 0.82);
+  --chrome-line: rgba(255, 255, 255, 0.16);
+}
+
+/* Header ---------------------------------------------------------------------- */
+
+.nav {
+  background: var(--chrome-navy);
+  border-bottom: 1px solid var(--chrome-line);
+}
+
+.nav.is-scrolled {
+  box-shadow: 0 2px 20px -4px rgba(10, 11, 31, 0.45);
+}
+
+.nav .brand,
+.footer .brand {
+  color: #fff;
+}
+
+/* The wordmark beside the logo, a step larger. */
+.nav .brand {
+  font-size: 29px;
+  gap: 14px;
+}
+
+/* The white mark, in place of the raster logo made for a white bar. */
+.nav .brand-mark,
+.footer .brand-mark {
+  background: url("/brand/techsara-mark-white.svg") center / contain no-repeat;
+  overflow: visible;
+}
+
+.nav .brand-logo,
+.footer .brand-logo {
+  opacity: 0;
+}
+
+.nav-links > a,
+.nav-links > .nav-item-dropdown > .nav-dropdown-trigger {
+  color: var(--chrome-text);
+}
+
+.nav-links > a:hover,
+.nav-links > .nav-item-dropdown > .nav-dropdown-trigger:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links > a[aria-current="page"],
+.nav-links > .nav-item-dropdown > a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-links > a[aria-current="page"]:hover,
+.nav-links > .nav-item-dropdown > a[aria-current="page"]:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* The menu panels stay white; their text keeps its own dark colours. */
+.nav-dropdown-panel {
+  color: #1b2434;
+}
+
+.nav .nav-actions .btn-primary {
+  background: #fff;
+  color: var(--chrome-navy);
+  border-color: #fff;
+  box-shadow: none;
+}
+
+.nav .nav-actions .btn-primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: none;
+}
+
+.nav .nav-actions .btn-primary .arrow path {
+  stroke: var(--chrome-navy);
+}
+
+.nav .nav-actions .btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.nav .nav-actions .btn-ghost:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav .nav-toggle {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.nav .nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1024px) {
+  .nav .brand {
+    font-size: 24px;
+  }
+
+  .nav.is-mobile-open .nav-links {
+    border-top-color: var(--chrome-line);
+  }
+
+  .nav.is-mobile-open .nav-links > a,
+  .nav.is-mobile-open .nav-links > .nav-item-dropdown > .nav-dropdown-trigger {
+    color: #fff;
+  }
+
+  .nav.is-mobile-open .nav-links > a[aria-current="page"],
+  .nav.is-mobile-open .nav-links > .nav-item-dropdown > a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Sub-links shown inline under an open mobile menu. */
+  .nav.is-mobile-open .nav-dropdown-panel,
+  .nav.is-mobile-open .nav-dropdown-panel a,
+  .nav.is-mobile-open .nav-dropdown-title {
+    color: var(--chrome-text);
+  }
+}
+
+/* Footer ---------------------------------------------------------------------- */
+
+.footer {
+  background: var(--chrome-navy);
+  border-top: 1px solid var(--chrome-line);
+  color: var(--chrome-text);
+}
+
+.footer .footer-top {
+  border-bottom-color: var(--chrome-line);
+}
+
+.footer .footer-brand p,
+.footer .footer-col a,
+.footer .footer-col li,
+.footer .footer-bottom,
+.footer .footer-bottom p,
+.footer .footer-legal-link,
+.footer .footer-bottom-links a {
+  color: var(--chrome-text);
+}
+
+.footer .footer-col h3,
+.footer .footer-col h4 {
+  color: #fff;
+}
+
+.footer .footer-col a:hover,
+.footer .footer-legal-link:hover,
+.footer .footer-bottom-links a:hover {
+  color: #fff;
+}
+
+.footer .footer-cta {
+  color: var(--chrome-navy);
+}
+
+.footer .footer-cta .arrow path {
+  stroke: var(--chrome-navy);
+}
